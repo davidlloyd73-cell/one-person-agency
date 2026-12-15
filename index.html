@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-person ad agency</title>
+<meta name="claude:search" content="A one-person advertising agency where AI specialists do every job. You fill in a client brief and agency settings, then an account director, strategist, creative director, copywriter, art director, media planner and compliance checker each produce their part of the campaign. The page shows the finished ad copy with character counts against each channel's limits and a cost sheet with AI running cost, media spend, client quote and margin. A campaign generator, ad copy tool and agency pricing calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+/* Layout idea: a printer's job bag. Brief on the left like a job ticket, the
+   staff working down the right, the cost sheet ruled like a ledger underneath.
+   Proof-mark blue does the work; highlighter yellow marks only what needs a human. */
+:root {
+  --paper: #f1f3f2; --sheet: #ffffff; --ink: #14181c; --soft: #55606a; --line: #cdd4d2;
+  --blue: #1b39e6; --blue-ink: #ffffff; --mark: #ffe14a; --mark-ink: #1a1500;
+  --good: #1f7a4d; --bad: #b3261e; --tint: #e6eaf9;
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0f1316; --sheet: #171c20; --ink: #e9eeec; --soft: #9aa6ad; --line: #2b343a;
+    --blue: #93a5ff; --blue-ink: #0b1030; --mark: #ffe14a; --mark-ink: #1a1500;
+    --good: #6fcf9b; --bad: #ff9a92; --tint: #1c2340;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1316; --sheet: #171c20; --ink: #e9eeec; --soft: #9aa6ad; --line: #2b343a;
+  --blue: #93a5ff; --blue-ink: #0b1030; --mark: #ffe14a; --mark-ink: #1a1500;
+  --good: #6fcf9b; --bad: #ff9a92; --tint: #1c2340;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font: 400 1rem/1.5 var(--body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { text-wrap: balance; margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px 56px; }
+
+/* Masthead */
+.mast { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px;
+  padding: 28px 0 18px; border-bottom: 3px solid var(--ink); }
+.mast h1 { font: 900 clamp(2rem, 6vw, 3.6rem)/.92 var(--display); font-stretch: 70%; text-transform: uppercase; letter-spacing: -.01em; }
+.mast h1 span { color: var(--blue); }
+.mast p { margin: 6px 0 0; max-width: 52ch; color: var(--soft); }
+.jobno { font: 600 .78rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--soft); text-align: right; }
+.jobno b { display: block; color: var(--ink); font-size: 1rem; letter-spacing: 0; text-transform: none; }
+
+.notice { margin: 16px 0 0; padding: 10px 14px; background: var(--mark); color: var(--mark-ink); font-weight: 500; }
+.notice[hidden] { display: none; }
+
+/* Summary strip */
+.sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin: 20px 0; border: 1px solid var(--line); background: var(--sheet); }
+.sum div { padding: 12px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; }
+.sum dt { font: 600 .7rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--soft); }
+.sum dd { margin: 2px 0 0; font: 800 1.7rem/1.1 var(--display); font-stretch: 85%; font-variant-numeric: tabular-nums; }
+.sum small { display: block; font: 400 .78rem var(--body); color: var(--soft); }
+
+.cols { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+
+.eyebrow { font: 600 .72rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--blue); margin: 0 0 4px; }
+h2 { font: 800 1.5rem/1.05 var(--display); font-stretch: 80%; text-transform: uppercase; }
+
+/* Brief */
+.ticket { background: var(--sheet); border: 1px solid var(--line); border-top: 6px solid var(--blue); padding: 18px; }
+.ticket fieldset { border: 0; padding: 0; margin: 18px 0 0; min-width: 0; }
+.ticket legend { font: 600 .72rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--soft); padding: 0 0 6px; width: 100%; border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+.f { display: grid; gap: 3px; margin: 0 0 10px; }
+.f label, .f .lab { font-size: .84rem; font-weight: 600; }
+.f input, .f select, .f textarea { width: 100%; padding: 8px 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 3px; }
+.f textarea { resize: vertical; min-height: 64px; }
+.f .hint { font-size: .76rem; color: var(--soft); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.checks { display: grid; gap: 6px; }
+.checks label { display: flex; gap: 8px; align-items: baseline; font-size: .9rem; font-weight: 400; }
+.checks input { width: auto; }
+.example { display: inline-block; background: var(--mark); color: var(--mark-ink); font: 600 .7rem var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; }
+table.rates { width: 100%; border-collapse: collapse; font-size: .84rem; table-layout: fixed; }
+table.rates input { width: 100%; min-width: 0; }
+table.rates th, table.rates td { padding: 4px 4px 4px 0; text-align: left; font-weight: 400; }
+table.rates th { font: 600 .68rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--soft); }
+table.rates input { padding: 5px 6px; font: 400 .84rem var(--mono); }
+
+/* Buttons */
+.btn { cursor: pointer; border: 2px solid var(--ink); background: var(--sheet); padding: 8px 14px; font-weight: 600; border-radius: 3px; }
+.btn:hover { background: var(--tint); }
+.btn.go { background: var(--blue); color: var(--blue-ink); border-color: var(--blue); font: 800 1.05rem var(--display); font-stretch: 85%; text-transform: uppercase; letter-spacing: .02em; padding: 12px 20px; }
+.btn.go:hover { filter: brightness(1.1); }
+.btn.sm { padding: 4px 10px; font-size: .82rem; border-width: 1px; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0 18px; }
+.bar .said { font-size: .85rem; color: var(--soft); }
+
+/* Staff */
+.staff { display: grid; gap: 14px; }
+.job { background: var(--sheet); border: 1px solid var(--line); border-left: 6px solid var(--line); padding: 14px 16px; min-width: 0; }
+.job[data-status="working"] { border-left-color: var(--blue); }
+.job[data-status="done"] { border-left-color: var(--good); }
+.job[data-status="failed"] { border-left-color: var(--bad); }
+.job-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; }
+.job-head h3 { font: 800 1.15rem var(--display); font-stretch: 85%; text-transform: uppercase; }
+.job-head h3 small { font: 400 .72rem var(--mono); color: var(--soft); margin-right: 8px; letter-spacing: .06em; }
+.pill { font: 600 .68rem var(--mono); text-transform: uppercase; letter-spacing: .08em; padding: 2px 8px; border: 1px solid var(--line); color: var(--soft); border-radius: 999px; white-space: nowrap; }
+.job[data-status="working"] .pill { border-color: var(--blue); color: var(--blue); }
+.job[data-status="done"] .pill { border-color: var(--good); color: var(--good); }
+.job[data-status="failed"] .pill { border-color: var(--bad); color: var(--bad); }
+.does { margin: 2px 0 0; font-size: .88rem; color: var(--soft); }
+.out { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; max-width: 70ch; overflow-wrap: anywhere; }
+.out:empty { display: none; }
+.out h4 { font: 600 .74rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--blue); margin: 12px 0 2px; }
+.out h4:first-child { margin-top: 0; }
+.out p { margin: 0 0 6px; font-size: .94rem; }
+.job-foot { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 10px; font: 400 .76rem var(--mono); color: var(--soft); }
+.job-foot .spacer { flex: 1; }
+
+/* Ad units */
+.ads { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); max-width: none; }
+.ad { border: 1px solid var(--line); background: var(--paper); padding: 12px; min-width: 0; }
+.ad h4 { margin: 0 0 8px; }
+.part { padding: 6px 0; border-top: 1px solid var(--line); }
+.part:first-of-type { border-top: 0; }
+.part .lab { display: flex; justify-content: space-between; gap: 8px; font: 600 .68rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--soft); }
+.part .txt { margin: 2px 0 0; font-size: .95rem; white-space: pre-wrap; }
+.count.over { background: var(--mark); color: var(--mark-ink); padding: 0 5px; }
+.count.ok { color: var(--good); }
+
+/* Ledger */
+.ledger-wrap { margin-top: 32px; }
+.ledger { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+.ledger th, .ledger td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; }
+.ledger td.n, .ledger th.n { text-align: right; font-family: var(--mono); white-space: nowrap; }
+.ledger thead th { font: 600 .7rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--soft); border-bottom: 2px solid var(--ink); }
+.ledger tr.sec td { font: 800 .95rem var(--display); font-stretch: 85%; text-transform: uppercase; background: var(--tint); }
+.ledger tr.tot td { font-weight: 600; border-top: 2px solid var(--ink); }
+.ledger tr.big td { font: 800 1.15rem var(--display); font-stretch: 85%; }
+.ledger td small { color: var(--soft); display: block; font-size: .78rem; }
+.fine { max-width: 75ch; font-size: .82rem; color: var(--soft); margin: 12px 0 0; }
+.neg { color: var(--bad); }
+@media (prefers-reduced-motion: no-preference) { .job[data-status="working"] .pill { animation: blink 1.2s steps(2) infinite; } }
+@keyframes blink { 50% { opacity: .35; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <h1><span id="agency-title">Solo &amp; Co.</span><br>One-person ad agency</h1>
+      <p>You bring the client. Seven AI specialists do the rest: brief, strategy, ideas, ad copy, art direction, media plan and a rules check. The cost sheet underneath shows what the job costs and what to charge.</p>
+    </div>
+    <div class="jobno">Job bag<b id="jobno">—</b></div>
+  </header>
+
+  <p class="notice" id="notice" hidden></p>
+
+  <dl class="sum" id="sum" aria-label="Costs at a glance"></dl>
+
+  <div class="cols">
+    <!-- The brief: every variable lives here -->
+    <form class="ticket" id="brief" autocomplete="off">
+      <p class="eyebrow">Job ticket</p>
+      <h2>The brief</h2>
+      <p style="margin:8px 0 0"><span class="example" id="example-flag">Example brief</span> <button type="button" class="btn sm" id="clear">Start a blank brief</button> </p>
+      <div class="f" style="margin-top:10px"><label for="example">Try an example client</label>
+        <select id="example">
+          <option value="">Choose an example…</option>
+          <option value="bike">A bike shop's winter service</option>
+          <option value="cosmetic">A new cosmetic</option>
+          <option value="lawyer">A do-it-yourself lawyer</option>
+          <option value="gp">An NHS general practice</option>
+        </select><span class="hint">Loading one replaces the client and campaign and clears the results. Your agency settings stay.</span></div>
+
+      <fieldset>
+        <legend>Your agency</legend>
+        <div class="f"><label for="agency">Agency name</label><input id="agency" data-k="agency"></div>
+        <div class="two">
+          <div class="f"><label for="myRate">Your hourly rate (£)</label><input id="myRate" data-k="myRate" type="number" min="0" step="5"></div>
+          <div class="f"><label for="myHours">Your hours on this job</label><input id="myHours" data-k="myHours" type="number" min="0" step="0.5"></div>
+        </div>
+        <div class="f"><label for="tier">How hard the AI staff think</label>
+          <select id="tier" data-k="tier">
+            <option value="quick">Quick: fastest, cheapest</option>
+            <option value="default">Standard</option>
+            <option value="complex">Thorough: slowest, dearest</option>
+          </select></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>The client</legend>
+        <div class="f"><label for="client">Client</label><input id="client" data-k="client"></div>
+        <div class="f"><label for="product">Product or service to advertise</label><input id="product" data-k="product"></div>
+        <div class="f"><label for="about">What it is and why it's good</label><textarea id="about" data-k="about" rows="4"></textarea><span class="hint">Only facts you can stand behind. The staff are told not to invent prices or statistics.</span></div>
+        <div class="f"><label for="audience">Who it's for</label><textarea id="audience" data-k="audience" rows="2"></textarea></div>
+        <div class="f"><label for="where">Where they are</label><input id="where" data-k="where"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>The campaign</legend>
+        <div class="f"><label for="goal">What the advertising must do</label>
+          <select id="goal" data-k="goal">
+            <option>Get people to buy</option>
+            <option>Get enquiries or bookings</option>
+            <option>Make people aware of the name</option>
+            <option>Launch something new</option>
+            <option>Win back old customers</option>
+            <option>Recruit staff</option>
+          </select></div>
+        <div class="f"><label for="offer">Offer or main message</label><input id="offer" data-k="offer"></div>
+        <div class="f"><label for="action">What should people do next</label><input id="action" data-k="action"></div>
+        <div class="f"><label for="tone">Tone of voice</label>
+          <select id="tone" data-k="tone">
+            <option>Warm and plain-spoken</option>
+            <option>Witty and dry</option>
+            <option>Confident and premium</option>
+            <option>Energetic and bold</option>
+            <option>Calm and expert</option>
+            <option>Playful</option>
+          </select></div>
+        <div class="f"><label for="must">Must include, must avoid</label><textarea id="must" data-k="must" rows="2"></textarea></div>
+        <div class="f"><span class="lab">Where the ads will run</span><div class="checks" id="channels"></div></div>
+        <div class="two">
+          <div class="f"><label for="media">Media budget, total (£)</label><input id="media" data-k="media" type="number" min="0" step="50"></div>
+          <div class="f"><label for="weeks">Runs for (weeks)</label><input id="weeks" data-k="weeks" type="number" min="1" step="1"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>What you charge</legend>
+        <div class="two">
+          <div class="f"><label for="fee">Creative fee (£)</label><input id="fee" data-k="fee" type="number" min="0" step="50"></div>
+          <div class="f"><label for="mgmt">Media handling (%)</label><input id="mgmt" data-k="mgmt" type="number" min="0" step="1"></div>
+        </div>
+        <div class="f"><label for="humanRate">A traditional agency's hourly rate (£)</label><input id="humanRate" data-k="humanRate" type="number" min="0" step="5"><span class="hint">Your own assumption, used for the "same jobs done by people" comparison.</span></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>AI prices, per million tokens</legend>
+        <table class="rates">
+          <thead><tr><th>Setting</th><th>In ($)</th><th>Out ($)</th></tr></thead>
+          <tbody>
+            <tr><td>Quick</td><td><input aria-label="Quick, price in" data-k="pQuickIn" type="number" min="0" step="0.05"></td><td><input aria-label="Quick, price out" data-k="pQuickOut" type="number" min="0" step="0.05"></td></tr>
+            <tr><td>Standard</td><td><input aria-label="Standard, price in" data-k="pDefaultIn" type="number" min="0" step="0.05"></td><td><input aria-label="Standard, price out" data-k="pDefaultOut" type="number" min="0" step="0.05"></td></tr>
+            <tr><td>Thorough</td><td><input aria-label="Thorough, price in" data-k="pComplexIn" type="number" min="0" step="0.05"></td><td><input aria-label="Thorough, price out" data-k="pComplexOut" type="number" min="0" step="0.05"></td></tr>
+          </tbody>
+        </table>
+        <div class="f" style="margin-top:8px"><label for="fx">Pounds per dollar</label><input id="fx" data-k="fx" type="number" min="0" step="0.01"></div>
+      </fieldset>
+    </form>
+
+    <!-- The staff -->
+    <section aria-labelledby="h-staff">
+      <p class="eyebrow">The staff</p>
+      <h2 id="h-staff">Seven jobs, no payroll</h2>
+      <div class="bar">
+        <button type="button" class="btn go" id="run">Run the whole agency</button>
+        <button type="button" class="btn" id="stop" hidden>Stop</button>
+        <button type="button" class="btn" id="copyall">Copy the campaign pack</button>
+        <span class="said" id="said" aria-live="polite"></span>
+      </div>
+      <div class="staff" id="staff"></div>
+    </section>
+  </div>
+
+  <section class="ledger-wrap" aria-labelledby="h-costs">
+    <p class="eyebrow">Cost sheet</p>
+    <h2 id="h-costs">What it costs, what to charge</h2>
+    <div class="scroll" style="margin-top:12px"><table class="ledger" id="ledger"></table></div>
+    <p class="fine">AI costs are worked out from the length of what each specialist read and wrote (about four characters to a token) at the prices in the brief, so treat them as estimates; thinking the AI does before answering is not counted. Run inside Claude, the staff use your plan's allowance and you are not billed these amounts: they show what the same work would cost if you paid by use. Until a job has run, its figure is a forecast. The compliance check is a first pass against the UK advertising codes, not legal advice.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------------------------------------------------------------- settings
+  var KEY = "one-person-agency.v1";
+  var CHANNELS = [
+    { id: "google", name: "Google search ad", spec: "5 headlines (hard limit 30 characters each) and 2 descriptions (hard limit 90 characters each)" },
+    { id: "meta", name: "Facebook and Instagram ad", spec: "primary text (limit 125), headline (limit 40), link description (limit 30), button label" },
+    { id: "linkedin", name: "LinkedIn ad", spec: "intro text (limit 150), headline (limit 70)" },
+    { id: "email", name: "Email", spec: "subject line (limit 50), preview text (limit 90), body of about 120 words (no limit), button label" },
+    { id: "poster", name: "Poster or print ad", spec: "headline of 8 words or fewer, body copy of up to 40 words, sign-off line (no character limits)" },
+    { id: "radio", name: "Radio, 30 seconds", spec: "one script of about 75 words, sound directions in square brackets (no character limit)" }
+  ];
+  var EXAMPLE = {
+    agency: "Solo & Co.", myRate: 60, myHours: 2, tier: "default",
+    client: "Larkspur Cycles (example)", product: "Winter bike service",
+    about: "An independent bike shop. The winter service covers a full strip, clean and re-grease, new cables, brake and gear tune, and a safety check. Bikes are collected from home and returned within three days. Two mechanics, both qualified, shop open since 2011.",
+    audience: "Adults who ride to work or at weekends and have put the bike away for winter. They mean to get it serviced and never get round to it.",
+    where: "A market town and the villages within about eight miles",
+    goal: "Get enquiries or bookings", offer: "Free collection and return on winter services booked before the end of January",
+    action: "Book a collection slot online or by phone", tone: "Warm and plain-spoken",
+    must: "Mention free collection. No claims about being the cheapest or the best.",
+    channels: ["google", "meta", "poster"], media: 1200, weeks: 6,
+    fee: 900, mgmt: 15, humanRate: 95,
+    pQuickIn: 0.10, pQuickOut: 0.50, pDefaultIn: 2, pDefaultOut: 10, pComplexIn: 4, pComplexOut: 20, fx: 0.79
+  };
+  // The example clients. Each one fills in the client and campaign; none is a real business.
+  var BRIEF_KEYS = ["client", "product", "about", "audience", "where", "goal", "offer", "action", "tone", "must", "media", "weeks"];
+  var EXAMPLES = {
+    bike: EXAMPLE,
+    cosmetic: {
+      client: "Hollin & Reed (example)", product: "Quiet Hour overnight face balm",
+      about: "A new overnight face balm in a 50ml refillable aluminium tin. Made in small batches in the UK with oat oil, shea butter and squalane. Fragrance-free and dermatologically tested. Refills are posted in a compostable pouch. The tin is £28 and a refill is £19.",
+      audience: "Women and men of 30 to 55 with dry or easily irritated skin who are tired of twelve-step routines and want one thing that works at bedtime.",
+      where: "The UK, sold online only",
+      goal: "Launch something new", offer: "Launch offer: a free refill with the first tin, until the end of the month",
+      action: "Order from the website", tone: "Confident and premium",
+      must: "Say fragrance-free and refillable. No anti-ageing or medical claims, and no before-and-after promises.",
+      channels: ["meta", "google", "email"], media: 3000, weeks: 4
+    },
+    lawyer: {
+      client: "Plainpaper (example)", product: "Do-it-yourself will with a solicitor's check",
+      about: "An online service for making a simple will yourself. You answer plain-English questions, the will is drafted for you, and a qualified solicitor checks it before you sign. Fixed price: £90 for one person, £140 for a couple. It suits straightforward estates in England and Wales; people with trusts, a business or property abroad are told to see a solicitor in person.",
+      audience: "Adults of 35 to 65 in England and Wales who have a home or children and no will, put off by the cost and by not knowing where to start.",
+      where: "England and Wales, online",
+      goal: "Get people to buy", offer: "A checked will in an evening, at a fixed price",
+      action: "Start the questions on the website and pay only when the will is ready to be checked", tone: "Calm and expert",
+      must: "Say a solicitor checks every will. Do not call it legal advice, do not say it suits everyone, and no scare tactics about dying.",
+      channels: ["google", "meta", "radio"], media: 5000, weeks: 8
+    },
+    gp: {
+      client: "Elm Tree Surgery, an NHS general practice (example)", product: "The online form for routine requests",
+      about: "An NHS GP practice with about 11,000 registered patients. Patients can ask for help through an online form on the practice website or in the NHS App, open 8am to 6.30pm on weekdays. A clinician reads every form the same working day and the patient gets a reply by text or phone, or an appointment if they need one. The phone lines stay open for people who cannot use the form and for anything urgent.",
+      audience: "Registered patients of working age, and the relatives who help older patients, who at present ring at 8am and wait in the queue.",
+      where: "The practice's own area: its registered patients only",
+      goal: "Get enquiries or bookings", offer: "Skip the 8am phone queue: send the form and a clinician reads it the same working day",
+      action: "Use the form on the practice website or in the NHS App", tone: "Warm and plain-spoken",
+      must: "Say the phones stay open for those who need them and that emergencies are 999. No promises about appointment times, no clinical advice, and nothing that blames patients for phoning.",
+      channels: ["poster", "email", "meta"], media: 250, weeks: 6
+    }
+  };
+  var BLANK = { client: "", product: "", about: "", audience: "", where: "", offer: "", action: "", must: "" };
+
+  // Each specialist: what they do, how long a person would take (your assumption,
+  // for the comparison), and a forecast of how much they write before they have run.
+  var JOBS = [
+    { id: "account", role: "Account director", kind: "text", hours: 3, forecast: 1900,
+      does: "Turns your notes into a one-page creative brief and lists what the client still has to confirm.",
+      ask: "Write a one-page creative brief, about 250 words, under these headings: BACKGROUND, OBJECTIVE, AUDIENCE, SINGLE-MINDED PROPOSITION, REASONS TO BELIEVE, TONE, MANDATORIES, OPEN QUESTIONS. Under OPEN QUESTIONS list what the client must confirm before anything runs." },
+    { id: "strategy", role: "Strategist", kind: "text", hours: 6, forecast: 1900,
+      does: "Finds the insight about the audience and decides what the campaign should say, and in what order.",
+      ask: "Write the strategy, about 250 words, under these headings: AUDIENCE INSIGHT, WHAT WE ARE UP AGAINST, POSITIONING, MESSAGE ORDER, WHAT EACH CHANNEL IS FOR. Reason from the brief; do not quote research or figures you have not been given." },
+    { id: "creative", role: "Creative director", kind: "text", hours: 8, forecast: 2000,
+      does: "Offers three campaign ideas, each with a line, and recommends one.",
+      ask: "Offer three distinct campaign routes. For each: ROUTE 1 (then 2, 3) as a heading with its name, then the idea in two sentences, then 'Line:' with a campaign line of seven words or fewer, then one sentence on why it suits this audience. Finish with a heading RECOMMENDED ROUTE naming one and saying why in two sentences." },
+    { id: "copy", role: "Copywriter", kind: "ads", hours: 6, forecast: 2400,
+      does: "Writes the finished ads for every channel you ticked, to each channel's length limits." },
+    { id: "art", role: "Art director", kind: "text", hours: 6, forecast: 2000,
+      does: "Describes how each ad should look and writes a prompt you can give an image generator.",
+      ask: "For each channel that needs a picture or layout, write a heading with the channel name in capitals, then: the visual idea in two sentences, the layout in one, and a line starting 'Image prompt:' with a prompt for an image generator (no brand names of other companies, no real people). Start with a short section LOOK AND FEEL giving colours, type and photography style for the whole campaign. For radio, describe the voice and sound instead." },
+    { id: "media", role: "Media planner", kind: "media", hours: 4, forecast: 1200,
+      does: "Splits the media budget across your channels and says why." },
+    { id: "check", role: "Compliance checker", kind: "text", hours: 2, forecast: 1500,
+      does: "Reads the copy against the UK advertising codes and flags anything to fix or prove.",
+      ask: "Check the copywriter's ads against the UK advertising codes (the CAP Code enforced by the ASA): misleading or unprovable claims, prices and offers (dates, conditions), comparisons with competitors, health or environmental claims, and anything aimed at children. Also flag any ad part that is over its character limit. Use these headings: FIX BEFORE RUNNING, CHECK WITH THE CLIENT, FINE AS IT IS. Quote the words you mean. Be brief. End with one line saying this is a first check, not legal advice." }
+  ];
+
+  // An example of the copywriter's output, shown until the real one arrives.
+  var EXAMPLE_ADS = { ads: [
+    { channel: "Google search ad", parts: [
+      { label: "Headline 1", text: "Winter Bike Service", limit: 30 },
+      { label: "Headline 2", text: "We Collect. We Return.", limit: 30 },
+      { label: "Headline 3", text: "Free Collection in January", limit: 30 },
+      { label: "Description 1", text: "Full strip, clean and tune by qualified mechanics. Back at your door within three days.", limit: 90 },
+      { label: "Description 2", text: "Book a collection slot online. Free collection on winter services until 31 January.", limit: 90 } ] },
+    { channel: "Poster or print ad", parts: [
+      { label: "Headline", text: "Your bike misses you.", limit: null },
+      { label: "Body", text: "It has been in the shed since October. We will fetch it, service it properly and bring it home in three days. Collection is free until the end of January.", limit: null },
+      { label: "Sign-off", text: "Larkspur Cycles. Book a collection slot today.", limit: null } ] }
+  ] };
+
+  // What the staff wrote earlier for each example client, replayed when the page
+  // is opened outside Claude and they cannot work live. Filled in by build.py.
+  var RECORDINGS = {"bike":{"account":"BACKGROUND\nLarkspur Cycles is an independent bike shop, open since 2011, with two qualified mechanics. Its winter service covers a full strip, clean and re-grease, new cables, a brake and gear tune and a safety check. Bikes are collected from home and returned within three days.\n\nOBJECTIVE\nGet enquiries and bookings for the winter service over a six-week campaign, with a total media budget of £1,200.\n\nAUDIENCE\nAdults in the market town and the villages within about eight miles who ride to work or at weekends and have put the bike away for winter. They mean to get it serviced and never get round to it.\n\nSINGLE-MINDED PROPOSITION\nWe will come and get your bike, so the service you keep putting off finally happens.\n\nREASONS TO BELIEVE\nCollected from home and returned within three days.\nFree collection and return on winter services booked before the end of January.\nA thorough service: full strip, clean and re-grease, new cables, brake and gear tune, safety check.\nTwo qualified mechanics. Shop open since 2011.\n\nTONE\nWarm and plain-spoken. A neighbour who knows bikes, not a salesman.\n\nMANDATORIES\nMention free collection.\nNo claims about being the cheapest or the best.\nCall to action: book a collection slot online or by phone.\n\nOPEN QUESTIONS\nThe price of the winter service, and whether parts beyond cables cost extra.\nThe exact closing date of the offer, and whether the bike must be booked or collected by then.\nWhether collection is normally charged, and how much.\nThe exact collection area, and whether three days means working days.\nThe booking web address and phone number.\nWhat qualification the mechanics hold.\nCampaign start date and collection slots available.\nWhether logo, brand colours and photographs exist.","strategy":"AUDIENCE INSIGHT\nThese riders do not need persuading that a bike should be serviced. They already mean to do it. What stops them is the errand: getting a dirty bike out of the shed, into a car and across to the shop in the cold and dark, then going without it. The job is not refused, only postponed, and winter is when postponing is easiest.\n\nWHAT WE ARE UP AGAINST\nNot mainly other bike shops. The real competitor is putting it off until spring, when the rider finds a stiff, neglected bike on the first fine day and has to wait for it to be seen to. We are also up against the feeling that there is no hurry in the cold months.\n\nPOSITIONING\nLarkspur Cycles is the local shop that takes the effort out of a winter service by coming to your door. We make no claim to be the cheapest or the best. The claim is simply that it is the easy one to say yes to.\n\nMESSAGE ORDER\n1. We collect your bike from home and bring it back within three days.\n2. Collection and return are free if you book before the end of January.\n3. What the service covers.\n4. Who does it: two qualified mechanics, shop open since 2011.\n5. Book a collection slot online or by phone.\n\nWHAT EACH CHANNEL IS FOR\nGoogle search ad: catch people in the area already looking for a bike service and turn the search into a booking.\nFacebook and Instagram ad: reach local riders who are not looking, remind them of the job they have been putting off, and make booking one tap away.\nPoster or print ad: put the offer in front of people in the town and villages, and show that this is a real local shop.","creative":"ROUTE 1: WE'LL FETCH IT\nThe bike never has to leave the shed under its owner's steam, because the shop comes to the door. Every ad leads with collection from home, the one thing that removes the reason people put the service off.\nLine: We'll fetch it. You stay warm.\nIt suits people who mean to book and never get round to it, because it takes away the errand rather than nagging them about it.\n\nROUTE 2: READY FOR THE FIRST FINE MORNING\nWinter is the time to get the bike sorted, so it is ready the day the weather turns. The ads picture the first good ride of the year and ask whether the bike will be up to it.\nLine: Ready for the first fine morning.\nIt suits commuters and weekend riders alike, because both are looking forward to getting back on the bike.\n\nROUTE 3: THE JOB ON YOUR LIST\nThe winter service is treated as the item that has sat on the to-do list for months. The ads show it being crossed off without the owner leaving the house.\nLine: Cross it off without leaving home.\nIt suits this audience because it names their own habit of putting the job off, kindly and without scolding.\n\nRECOMMENDED ROUTE\nRoute 1, We'll fetch it. It puts the mandatory free collection at the centre of the idea rather than bolting it on, and it answers the real reason people do not book, which is the trouble of getting the bike to the shop.","copy":{"ads":[{"channel":"Google search ad","parts":[{"label":"Headline 1","text":"Winter Bike Service","limit":30},{"label":"Headline 2","text":"Free Collection and Return","limit":30},{"label":"Headline 3","text":"We Fetch It. You Stay Warm.","limit":30},{"label":"Headline 4","text":"Book Before the End of January","limit":30},{"label":"Headline 5","text":"Back Within Three Days","limit":30},{"label":"Description 1","text":"We collect your bike from home and return it within three days. Book a slot online.","limit":90},{"label":"Description 2","text":"Full strip, clean and re-grease, new cables, brake and gear tune, and a safety check.","limit":90}]},{"channel":"Facebook and Instagram ad","parts":[{"label":"Primary text","text":"Bike put away for winter? We'll collect it from home, service it and bring it back within three days. Collection is free.","limit":125},{"label":"Headline","text":"We'll fetch it. You stay warm.","limit":40},{"label":"Link description","text":"Book before end of January","limit":30},{"label":"Button label","text":"Book now","limit":null}]},{"channel":"Poster or print ad","parts":[{"label":"Headline","text":"We'll fetch your bike. You stay warm.","limit":null},{"label":"Body copy","text":"Our winter service: full strip, clean and re-grease, new cables, brake and gear tune, safety check. We collect from your home and return within three days. Free collection and return if you book before the end of January.","limit":null},{"label":"Sign-off line","text":"Larkspur Cycles. Book a collection slot online or by phone. [Web address and phone number to be confirmed by the client]","limit":null}]}]},"art":"LOOK AND FEEL\nColours: a deep winter blue and a warm amber on off-white, unless the client has brand colours, which must be confirmed and would take their place. Type: one sturdy, friendly sans serif, large for the line and plain for the detail. Photography: real and unpolished, shot in natural winter light on doorsteps and driveways, with the bike as the hero and no studio gloss.\n\nFACEBOOK AND INSTAGRAM AD\nA muddy, laid-up bike being wheeled away from a front door on a cold morning, seen from inside the warm hallway. The viewer is standing where the owner stands: indoors, with the job being taken off their hands.\nSquare image with the bike and doorway filling the frame, the line set in off-white across the darker top third and a small amber flash reading Free collection in the bottom corner.\nImage prompt: Photograph taken from inside a warm, softly lit hallway looking out through an open front door on a frosty winter morning, a slightly muddy commuter bicycle being wheeled down the garden path by a person seen only from behind in a plain dark work jacket, cold blue light outside and warm amber light inside, natural documentary style, square format, no logos, no text.\n\nPOSTER OR PRINT AD\nThe same doorstep moment in portrait, with the bike leaving and a pair of slippers and a mug on the mat in the foreground to say You stay warm. The cold outside and the warmth inside do the work of the headline.\nPortrait layout with the headline large at the top, the photograph across the middle, body copy in a clean block beneath and the sign-off with booking details and logo in an amber band along the bottom.\nImage prompt: Portrait photograph of an open front door on a frosty winter morning seen from indoors, a pair of slippers and a steaming mug on the doormat in the foreground, a slightly muddy bicycle being wheeled away down the path by a person seen only from behind in a plain dark work jacket, warm amber indoor light against cold blue morning light, natural documentary style, space at the top for a headline, no logos, no text.\n\nGOOGLE SEARCH AD\nText only. No picture or layout is needed.","media":{"split":[{"channel":"Google search ad","percent":40,"why":"People searching for a bike service nearby are the closest to booking, so this is the surest route to enquiries and should be limited to the town and the villages within about eight miles."},{"channel":"Facebook and Instagram ad","percent":45,"why":"Most of the audience is not searching because they keep putting the job off, so the largest share goes on reaching local adults with the doorstep picture and a Book now button."},{"channel":"Poster or print ad","percent":15,"why":"A small share covers printing and placing posters or a local print ad in the town and villages, where it shows a real local shop and backs up what people see online."}],"notes":"Run all three channels for the full six weeks, timed so the campaign ends at the offer's closing date at the end of January, and hold back part of the Google and social money for the last two weeks when the deadline gives people a reason to act. Measure online bookings and phone enquiries by channel, asking phone callers and poster readers where they saw the ad, and move money towards whichever channel is producing bookings."},"check":"FIX BEFORE RUNNING\n\"Book before the end of January\" and \"Book before end of January\": give the actual closing date, year included, and make clear whether the bike must be booked or collected by then. The landing page must carry the full terms.\n\"Free Collection and Return\" in the Google ad and \"Collection is free.\" in the Facebook and Instagram ad: the free offer has a deadline and a collection area. The Facebook and Instagram link description carries the deadline, but the page people land on must state both conditions clearly.\nPoster sign-off: \"[Web address and phone number to be confirmed by the client]\" is a placeholder and must be replaced before printing.\n\nCHECK WITH THE CLIENT\n\"Free\": collection must be genuinely free, with the service price not raised to cover it. Confirm whether collection is normally charged, since calling it a special offer implies it usually costs something.\n\"within three days\" and \"Back Within Three Days\": confirm this can be met for every booking in a busy period, and whether it means working days. If not always, say so or soften it.\n\"We collect your bike from home\": confirm the exact area covered, so nobody outside it is misled.\n\"new cables\": confirm these are included in the price for every bike, with no extra charge.\nNo price appears in any ad. That is allowed, but the price must be clear before a customer commits to a booking.\n\nFINE AS IT IS\n\"We Fetch It. You Stay Warm.\" and \"We'll fetch your bike. You stay warm.\": plain description, not a health claim.\n\"Full strip, clean and re-grease, new cables, brake and gear tune, and a safety check.\": matches the client's description of the service.\nNo claims to be the cheapest or the best, and no comparisons with competitors.\nNo health or environmental claims. Nothing aimed at children.\nCharacter limits: every limited part is at or under its limit.\n\nThis is a first check, not legal advice."},"cosmetic":{"account":"BACKGROUND\nHollin & Reed is launching Quiet Hour, an overnight face balm in a 50ml refillable aluminium tin. It is made in small batches in the UK with oat oil, shea butter and squalane, is fragrance-free and dermatologically tested. Refills are posted in a compostable pouch. The tin is £28 and a refill is £19. It is sold online only, across the UK.\n\nOBJECTIVE\nLaunch Quiet Hour and win first orders from the website over four weeks, on a media budget of £3,000.\n\nAUDIENCE\nWomen and men aged 30 to 55 with dry or easily irritated skin. They are tired of twelve-step routines and want one thing to use at bedtime.\n\nSINGLE-MINDED PROPOSITION\nThe one thing you put on before bed.\n\nREASONS TO BELIEVE\nThree named ingredients: oat oil, shea butter, squalane.\nFragrance-free and dermatologically tested.\nOne tin you keep and refill, not a shelf of bottles.\nLaunch offer: a free refill with the first tin.\n\nTONE\nConfident and premium. Short sentences, no hype, no skincare jargon.\n\nMANDATORIES\nSay fragrance-free and refillable. Give the offer and its end date. Send people to the website to order. No anti-ageing claims, no medical claims, no before-and-after promises.\n\nOPEN QUESTIONS\nThe exact end date of the offer, and whether all four weeks of the campaign fall inside it.\nOffer terms: one per customer, new customers only, and whether the refill is sent with the tin or later.\nDelivery charges, and whether they apply to the free refill.\nThe website address and landing page.\nEvidence for dermatologically tested, and for the compostable pouch (home or industrial composting).\nWhether there is an email list with marketing consent, and its size.\nStock available for launch.\nBrand assets: logo, colours, product photography.","strategy":"AUDIENCE INSIGHT\nThese people have not given up on their skin. They have given up on the routine. Dry or easily irritated skin has taught them to be wary of anything new, and long ingredient lists and scent are the first things they check. At bedtime they want to do one thing and stop thinking about it.\n\nWHAT WE ARE UP AGAINST\nHabit and scepticism more than any single rival. They already own half-used jars, and Quiet Hour is unknown and cannot be tried in a shop. At £28, with no reviews to quote yet, the first order is a leap of faith. The free refill is what makes that leap smaller.\n\nPOSITIONING\nFor people who are done with twelve steps, Quiet Hour is the single overnight balm: short ingredient list, no fragrance, one tin that stays and is refilled. It sells less to do, not more to hope for.\n\nMESSAGE ORDER\n1. One balm at bedtime, in place of a routine.\n2. What it is: overnight face balm with oat oil, shea butter and squalane. Fragrance-free.\n3. The tin is refillable, and refills come by post.\n4. Launch offer: a free refill with the first tin, with the end date.\n5. Order from the website.\n\nWHAT EACH CHANNEL IS FOR\nGoogle search ad: catch people already looking for a fragrance-free night balm or a refillable one, and give them the facts and the offer fast.\nFacebook and Instagram ad: introduce the tin and the idea to people who are not looking yet. This is where the launch is seen.\nEmail: tell the client's own list first, with room for the full story, the prices and the offer. This depends on a consented list existing, which must be confirmed with the client.","creative":"ROUTE 1: ONE TIN, THEN BED\nBedtime skincare reduced to a single act: open the tin, put it on, lights out. Every ad shows how little there is to do, and lets the short ingredient list and the refillable tin do the persuading.\nLine: One tin. Then bed.\nIt answers the audience's exact complaint, the twelve-step routine, in four words.\n\nROUTE 2: THE QUIET HOUR\nThe product name becomes a time of day: the last, unhurried hour when nothing is asked of you. The balm is the signal that the day is over.\nLine: Make the last hour a quiet one.\nIt suits people who want bedtime to feel calmer, though it says less about the product itself.\n\nROUTE 3: KEEP THE TIN\nThe aluminium tin is the hero, an object you keep on the bedside table and refill by post. The launch offer becomes the story: your first refill is already on us.\nLine: Keep the tin. We will refill it.\nIt suits buyers who dislike waste and clutter, and it makes the offer feel like part of the product.\n\nRECOMMENDED ROUTE\nRoute 1, One Tin, Then Bed. It speaks straight to why this audience would switch, it is short enough to fit a search headline, and it carries fragrance-free, refillable and the free refill without strain.","copy":{"ads":[{"channel":"Google search ad","parts":[{"label":"Headline 1","text":"Quiet Hour Overnight Face Balm","limit":30},{"label":"Headline 2","text":"One Tin. Then Bed.","limit":30},{"label":"Headline 3","text":"Fragrance-Free & Refillable","limit":30},{"label":"Headline 4","text":"Free Refill With First Tin","limit":30},{"label":"Headline 5","text":"50ml Refillable Tin, £28","limit":30},{"label":"Description 1","text":"Oat oil, shea butter and squalane in one fragrance-free overnight balm. Made in the UK.","limit":90},{"label":"Description 2","text":"Launch offer: a free refill with your first tin, until the end of the month. Order online.","limit":90}]},{"channel":"Facebook and Instagram ad","parts":[{"label":"Primary text","text":"One tin. Then bed. A fragrance-free overnight balm in a refillable tin. Free refill with your first tin until month end.","limit":125},{"label":"Headline","text":"One tin. Then bed.","limit":40},{"label":"Link description","text":"Fragrance-free. Refillable.","limit":30},{"label":"Button label","text":"Shop now","limit":null}]},{"channel":"Email","parts":[{"label":"Subject line","text":"One tin. Then bed. Meet Quiet Hour.","limit":50},{"label":"Preview text","text":"A fragrance-free overnight balm in a refillable tin, with a free refill at launch.","limit":90},{"label":"Body","text":"Twelve steps is a lot to ask at the end of the day. Quiet Hour asks for one.\n\nIt is an overnight face balm made with oat oil, shea butter and squalane, for dry or easily irritated skin. Fragrance-free. Dermatologically tested. Made in small batches in the UK.\n\nIt comes in a 50ml aluminium tin that you keep. When it runs out, a refill arrives by post in a compostable pouch, and the tin stays on your bedside table.\n\nThe tin is £28 and a refill is £19. For launch, your first tin comes with a free refill, until the end of the month.\n\nOne tin. Then bed.","limit":null},{"label":"Button label","text":"Order your tin","limit":null}]}]},"art":"LOOK AND FEEL\nColours: brushed aluminium silver, warm oat cream, deep midnight blue, with soft off-white for text on dark. Type: a refined serif for the campaign line, a plain humanist sans serif for facts, prices and the offer, set with plenty of space. Photography: still life in low, warm bedside light, soft shadows, real textures of linen and metal, no faces and no skin close-ups, so nothing reads as a before-and-after. The client's own logo and brand colours must be confirmed and take priority.\n\nGOOGLE SEARCH AD\nText only, so no picture or layout is needed.\n\nFACEBOOK AND INSTAGRAM AD\nOne open tin, alone on an otherwise empty bedside table, lit by a single lamp. The emptiness around it is the idea: there is nothing else to do.\nSquare format with the tin just below centre, the line One tin. Then bed. in serif across the top third, and a small band at the foot reading Free refill with your first tin.\nImage prompt: A small round brushed aluminium tin of pale cream face balm, lid resting beside it, on a bare wooden bedside table, warm low lamplight from the left, deep midnight blue wall behind, rumpled oat-coloured linen bedding out of focus at the edge, soft shadows, generous empty space above the tin for text, premium still-life product photography, square format, no text, no logos, no people.\n\nEMAIL\nA wide header shows the tin and its refill pouch side by side on linen, so the reader sees at once what they get in the offer. Below it the email is calm and almost all type, like a note left on the pillow.\nSingle column: header image, campaign line in serif, body copy in short paragraphs, prices and offer in a cream panel, one midnight blue button reading Order your tin.\nImage prompt: A small round brushed aluminium tin with its lid on, next to a plain flat paper refill pouch, both lying on oat-coloured linen, viewed from above, soft warm evening light, gentle shadows, muted palette of silver, cream and midnight blue, wide landscape format with empty space on the right, premium still-life product photography, no text, no logos, no people.","media":{"split":[{"channel":"Google search ad","percent":30,"why":"Searchers for a fragrance-free or refillable night balm are closest to ordering, but a new product name has little search demand yet, so this takes the smaller paid share."},{"channel":"Facebook and Instagram ad","percent":65,"why":"A launch has to be seen by people who are not yet looking, and this is the only channel here that can put the tin in front of 30 to 55 year olds across the UK."},{"channel":"Email","percent":5,"why":"Sending to the client's own consented list costs little, so a small sum covers the template and sending tool; if no list exists this share moves to Facebook and Instagram."}],"notes":"Spend a little more in the first week and the last week of the offer than in the middle, and stop or change every ad that mentions the free refill the moment the offer ends, since the end-of-month date may fall before the four weeks are up and must be confirmed with the client. Measure website orders and cost per order by channel, and for email the clicks and orders it brings, not opens alone."},"check":"FIX BEFORE RUNNING\n\"until the end of the month\" (Google Description 2, email body) and \"until month end\" (Facebook and Instagram primary text): replace with the actual closing date once the client confirms it. The month is not stated, and the ads must not run after the offer closes.\n\"Free Refill With First Tin\" (Google Headline 4) and \"with a free refill at launch\" (email preview): fine only if significant conditions are stated or one click away. Add any limit, such as one per customer or new customers only, and any delivery charge on the refill, to the landing page and the email.\n\nCHECK WITH THE CLIENT\n\"Dermatologically tested\" (email): the client must hold the test evidence. It must not be dressed up to suggest the balm will not cause a reaction.\n\"compostable pouch\" (email): an environmental claim. Confirm the evidence and whether it means home or industrial composting, then say which.\n\"Made in the UK\" and \"Made in small batches in the UK\": confirm where it is actually made and filled.\n\"for dry or easily irritated skin\" (email): acceptable as a skin type. Do not let it become a claim to treat or calm irritation.\n\"£28\", \"£19\" and \"50ml Refillable Tin, £28\": confirm prices include VAT, and state delivery charges before checkout.\n\"Fragrance-Free\" and \"Refillable\": confirm both are literally true of the product as sold.\nEmail: confirm the list has marketing consent, and add the sender's identity and an unsubscribe link.\n\nFINE AS IT IS\n\"One tin. Then bed.\" and \"Twelve steps is a lot to ask at the end of the day\": no claim that needs proof and no named competitor.\n\"Oat oil, shea butter and squalane\": a statement of ingredients, as supplied by the client.\nNo anti-ageing, medical or before-and-after claims. Nothing aimed at children.\nCharacter limits: every limited part is within its limit, counted by script.\n\nThis is a first check, not legal advice."},"gp":{"account":"BACKGROUND\nElm Tree Surgery is an NHS general practice with about 11,000 registered patients. Patients can ask for help through an online form on the practice website or in the NHS App, open 8am to 6.30pm on weekdays. Many still ring at 8am and queue.\n\nOBJECTIVE\nGet more registered patients to send routine requests through the online form instead of phoning at 8am.\n\nAUDIENCE\nRegistered patients of working age, and relatives who help older patients. Both ring at 8am today.\n\nSINGLE-MINDED PROPOSITION\nSkip the 8am phone queue: send the form and a clinician reads it the same working day.\n\nREASONS TO BELIEVE\nA clinician reads every form the same working day.\nThe patient gets a reply by text or phone, or an appointment if they need one.\nThe form is on the practice website and in the NHS App, open 8am to 6.30pm on weekdays.\n\nTONE\nWarm and plain-spoken.\n\nMANDATORIES\nSay the phones stay open for those who cannot use the form and for anything urgent.\nSay emergencies are 999.\nNo promises about appointment times. No clinical advice. Nothing that blames patients for phoning.\nFacebook and Instagram ad, email, poster. £250 media in total over 6 weeks.\n\nOPEN QUESTIONS\nThe exact web address of the form, and whether the poster can carry a QR code.\nWhether a form sent late in the day is still read that day, or whether there is a cut-off.\nWhether a relative may send the form on a patient's behalf, and how.\nWhether the practice may email patients about this, and through which system.\nHow Facebook and Instagram ads can be limited to the practice area without using patient data.\nRules on using the NHS logo and colours.","strategy":"AUDIENCE INSIGHT\nPeople ring at 8am because it is the way they know, not because they like it. For someone due at work, or ringing on behalf of a parent, the wait lands at the worst moment of the day. They will only switch if they trust that a form is actually read by someone who can help, and is not a way of being kept at arm's length.\n\nWHAT WE ARE UP AGAINST\nHabit, first of all. Then doubt: a fear that a form goes into a void, or that it is second best to speaking to a person. Some will also worry the phones are being taken away. We must answer all three without suggesting anyone was wrong to phone.\n\nPOSITIONING\nThe online form is another door into the same practice, and for routine requests it spares you the 8am queue. It is an addition to the phone, never a replacement.\n\nMESSAGE ORDER\n1. Skip the 8am phone queue.\n2. A clinician reads every form the same working day.\n3. You get a reply by text or phone, or an appointment if you need one.\n4. Where to find it: practice website or NHS App, weekdays 8am to 6.30pm.\n5. Phones stay open for those who need them. Emergencies are 999.\n\nWHAT EACH CHANNEL IS FOR\nFacebook and Instagram ad: reach working-age patients and relatives on their phones, away from the surgery, and take them straight to the form.\nEmail: explain the whole process once, calmly, to patients the practice can already contact, with one button to the form.\nPoster or print ad: catch people in the waiting room and at the desk, where the reassurance about the phones matters most, and where relatives of older patients will see it.","creative":"ROUTE 1: SKIP THE 8AM QUEUE\nWe name the one thing every patient recognises, the 8am wait on the phone, and offer a plain way round it. The proof follows at once: a clinician reads every form the same working day.\nLine: Skip the 8am queue. Send the form.\nIt speaks to working people and helping relatives at the exact point that costs them time, without telling them off for phoning.\n\nROUTE 2: SOMEONE READS IT\nWe show what happens after you press send: a clinician reads your form that same working day and the practice comes back to you. The campaign follows the form's journey from your phone to a real person.\nLine: Every form read the same working day.\nIt answers the doubt that an online form disappears unread, which is what holds this audience back.\n\nROUTE 3: TWO WAYS IN\nWe put the form and the phone side by side as two equal doors into the practice, and let people choose. The form is shown as the handy one for routine requests, the phone as always there.\nLine: Form or phone. Both reach us.\nIt reassures relatives of older patients that nothing is being taken away.\n\nRECOMMENDED ROUTE\nRoute 1, Skip the 8am queue. It leads with the client's own offer and the benefit this audience feels most, and it leaves room to carry the same-day reading from Route 2 and the open phone lines from Route 3 as support.","copy":{"ads":[{"channel":"Facebook and Instagram ad","parts":[{"label":"Primary text","text":"Skip the 8am queue. Send our online form and a clinician reads it the same working day. Phones stay open. Emergency? 999.","limit":125},{"label":"Headline","text":"Skip the 8am queue. Send the form.","limit":40},{"label":"Link description","text":"Open weekdays, 8am to 6.30pm","limit":30},{"label":"Button label","text":"Learn more","limit":null}]},{"channel":"Email","parts":[{"label":"Subject line","text":"A way to reach us without the 8am phone queue","limit":50},{"label":"Preview text","text":"Send our online form and a clinician reads it the same working day.","limit":90},{"label":"Body","text":"Dear patient,\n\nIf you would rather not wait on the phone at 8am, there is another way to reach us for routine requests.\n\nFill in our online form on the practice website or in the NHS App. It is open from 8am to 6.30pm on weekdays, so you can send it from home, from work or on the way in. There is no need to ring first. A clinician reads every form the same working day. We then reply by text or phone, or offer you an appointment if you need one.\n\nOur phone lines stay open for anyone who cannot use the form, and for anything urgent. In an emergency, always call 999.\n\nWith best wishes,\nElm Tree Surgery","limit":null},{"label":"Button label","text":"Open the online form","limit":null}]},{"channel":"Poster or print ad","parts":[{"label":"Headline","text":"Skip the 8am queue. Send the form.","limit":null},{"label":"Body copy","text":"For routine requests, use our online form on the practice website or in the NHS App, weekdays 8am to 6.30pm. A clinician reads every form the same working day. We reply by text or phone.","limit":null},{"label":"Sign-off line","text":"Prefer to phone? Our lines stay open. In an emergency, call 999.","limit":null}]}]},"art":"LOOK AND FEEL\nColours: a calm mid blue and white, with one warm accent such as a soft yellow for the button and the 8am clock. Whether NHS blue and the NHS logo may be used must be confirmed with the client. Type: a clean, rounded sans serif, large and dark on light, set in sentence case. Photography: natural daylight, ordinary homes and kitchens, hands and phones in close-up, nothing clinical and no stock-photo smiles.\n\nFACEBOOK AND INSTAGRAM AD\nA phone lies on a kitchen table beside a mug of tea, its screen showing a short form being sent, while a wall clock behind reads eight o'clock. The morning is calm because the request is already on its way.\nLayout: square image with the phone in the lower two thirds, the clock soft in the background, and clear space top left for the practice name only, with no other words on the image.\nImage prompt: Close-up photograph of a smartphone on a wooden kitchen table next to a mug of tea, a hand just lifting away from the screen, the screen showing a plain generic form with a send button, a simple wall clock reading eight o'clock out of focus behind, soft morning daylight, warm and calm, mid blue and white tones with a touch of soft yellow, no logos, no readable text, no faces, square format.\n\nEMAIL\nA slim banner at the top carries the same phone and mug in a wider crop, so the email is recognisably the same campaign as the ad. Below it the message is plain text, as a letter from the practice would be.\nLayout: banner, then subject as a heading, short paragraphs in a single column, one yellow button to the form, then the phone and 999 lines in a blue-tinted panel at the foot.\nImage prompt: Wide banner photograph of a smartphone and a mug of tea on a wooden kitchen table in soft morning daylight, shallow depth of field, calm mid blue and white tones with a touch of soft yellow, generous empty space on the right, no logos, no readable text, no people, wide letterbox format.\n\nPOSTER OR PRINT AD\nA large, simple clock face set at eight o'clock sits at the top, and the headline beneath it does the talking. The clock stands for the moment everyone in the waiting room knows.\nLayout: A3 or A4 portrait with the clock in the top third, the headline large in the middle, the body copy below, a white box bottom right for a QR code to the form if the client confirms one, and the sign-off line in a solid blue band across the foot.\nImage prompt: Flat, friendly illustration of a round wall clock showing eight o'clock, soft yellow face with dark blue hands, on a plain white background with a mid blue border, simple shapes, no numerals other than plain tick marks, no logos, no text, no people, portrait format with empty space below.","media":{"split":[{"channel":"Facebook and Instagram ad","percent":70,"why":"This is the only channel here that charges for reach, and it finds working-age patients and helping relatives on their phones, one tap from the form."},{"channel":"Email","percent":0,"why":"Sending to patients through the practice's existing messaging system should need no media money, though the client must confirm there is no charge per message and that it may contact patients this way."},{"channel":"Poster or print ad","percent":30,"why":"A small print run for the waiting room, the front desk and nearby noticeboards or pharmacies reaches relatives of older patients and people who do not use social media, with costs and sites to be confirmed."}],"notes":"Put the posters up and send the email in week 1, run the Facebook and Instagram ad across all 6 weeks with a little more spend early in each week when the phones are usually busiest (the client should confirm which days those are), and limit the ad to the practice area by location, never by uploading patient details. Measure the number of forms received each week against the weeks before the campaign and, if the phone system can report it, the number of calls arriving around 8am, alongside clicks from the ad and the email."},"check":"FIX BEFORE RUNNING\nNothing must be changed on the evidence given. No ad part is over its character limit: Facebook and Instagram primary text 121 of 125, headline 34 of 40, link description 28 of 30; email subject line 45 of 50, preview text 67 of 90.\n\nCHECK WITH THE CLIENT\n\"a clinician reads it the same working day\" and \"A clinician reads every form the same working day\": the client must confirm this holds for every form, including one sent just before 6.30pm, and on days when staff are short. If there is a cut-off time, the ads must say so.\n\"Skip the 8am queue\" and \"without the 8am phone queue\": acceptable as a description of not having to phone, but it must not be read as a promise of a faster reply or an earlier appointment. The client should be content that it does not.\n\"We reply by text or phone\" and \"We then reply by text or phone, or offer you an appointment if you need one\": confirm this is always what happens. No reply time is promised, and none should be added.\n\"routine requests\": the form or the page it links to should say what is routine, so nobody with an urgent problem uses it by mistake.\n\"Open weekdays, 8am to 6.30pm\": confirm bank holidays and any training closures.\n\"Learn more\": the button must go to the form itself or to a page with the form one click away.\nEmail: confirm the practice has a proper basis for emailing patients about this and that the sender is clearly the practice.\nFacebook and Instagram: confirm the ad is limited by location and that no patient details are given to the platform.\n\nFINE AS IT IS\n\"Phones stay open. Emergency? 999.\", \"Our phone lines stay open for anyone who cannot use the form, and for anything urgent. In an emergency, always call 999.\" and \"Prefer to phone? Our lines stay open. In an emergency, call 999.\": the required reassurance is in all three ads.\nNo prices, offers or closing dates. No comparisons with other practices. No health claims, clinical advice or environmental claims. Nothing aimed at children. Nothing blames patients for phoning, and no appointment times are promised.\n\nThis is a first check, not legal advice."},"lawyer":{"account":"BACKGROUND\nPlainpaper is an online service for making a simple will yourself. You answer plain-English questions, the will is drafted for you, and a qualified solicitor checks it before you sign. It costs a fixed £90 for one person or £140 for a couple, and is for straightforward estates in England and Wales.\n\nOBJECTIVE\nGet people to buy. The action is to start the questions on the website, paying only when the will is ready to be checked.\n\nAUDIENCE\nAdults of 35 to 65 in England and Wales who have a home or children and no will. They are put off by the cost and by not knowing where to start.\n\nSINGLE-MINDED PROPOSITION\nA checked will in an evening, at a fixed price.\n\nREASONS TO BELIEVE\nPlain-English questions, so there is an obvious place to start.\nA qualified solicitor checks every will before signing.\nOne fixed price, known in advance: £90 or £140.\nNothing to pay until the will is ready to be checked.\n\nTONE\nCalm and expert. Reassuring, never urgent.\n\nMANDATORIES\nSay a solicitor checks every will.\nDo not call it legal advice.\nDo not say or imply it suits everyone; say it is for straightforward estates in England and Wales.\nNo scare tactics about dying.\n\nOPEN QUESTIONS\nThe website address to use in every ad.\nWhether £90 and £140 include VAT, and whether there are any other charges.\nHow long the solicitor's check takes, and so whether 'in an evening' covers the check or only the writing.\nEvidence that a typical customer finishes the questions in one evening.\nWho the solicitors are and how their qualification and regulation should be described.\nExactly when payment is taken.\nWhether the £5,000 has to cover radio production as well as airtime.\nAny regulatory wording the client must show.","strategy":"AUDIENCE INSIGHT\nThese people do not need persuading that a will matters. They have a home or children and already know. What stops them is that the job looks expensive and shapeless: an unknown bill and no obvious first step. So it stays on the list.\n\nWHAT WE ARE UP AGAINST\nThe real competitor is putting it off, not another provider. Behind that sit two doubts. One is that a solicitor's office means an open-ended cost. The other is that doing it yourself online means nobody qualified has looked at it.\n\nPOSITIONING\nFor people with straightforward estates in England and Wales, Plainpaper is the do-it-yourself will that a qualified solicitor checks before you sign. It is the small, defined version of a job they thought was large: one evening, one fixed price, one clear starting point.\n\nMESSAGE ORDER\n1. It is one evening's work, starting with plain-English questions.\n2. A solicitor checks every will before you sign.\n3. The price is fixed: £90 for one person, £140 for a couple.\n4. You pay only when the will is ready to be checked.\n5. It is for straightforward estates in England and Wales.\n6. Start the questions on the website.\n\nWHAT EACH CHANNEL IS FOR\nGoogle search ad: catch people at the moment they finally look for a way to make a will, and answer cost and trust in the headlines. This is where most sales should come from.\nFacebook and Instagram ad: reach homeowners and parents of 35 to 65 who are not searching yet, and make the job feel small enough to start tonight.\nRadio, 30 seconds: lend a calm, credible voice to the solicitor check and the fixed price, and prompt a search for the name later that day.","creative":"ROUTE 1: ONE EVENING\nThe job people have put off for years turns out to fit into a single quiet evening at home. Every ad shows or sounds like that evening: sofa, laptop, a cup of tea, and a will written by bedtime with a solicitor's check to follow.\nLine: One evening. One will. Solicitor checked.\nIt shrinks a job this audience believes is big and costly into something they can picture doing tonight.\n\nROUTE 2: QUESTION ONE\nNot knowing where to start is answered by showing the start: the first plain-English question, exactly as it appears on screen. The campaign invites people to answer one question and let the rest follow.\nLine: Start with question one.\nIt speaks directly to people who have a home or children and are stalled at the first step rather than against the idea.\n\nROUTE 3: THE SECOND PAIR OF EYES\nYou do the writing; someone qualified does the checking. The work centres on the moment a solicitor reads the will before it is signed, the thing a plain do-it-yourself will does not have.\nLine: You write it. A solicitor checks it.\nIt reassures careful people who like the fixed price but would not trust a will nobody qualified has read.\n\nRECOMMENDED ROUTE\nRoute 1, One Evening. It carries the client's main message most directly and gives all three channels the same simple picture, while leaving room for the solicitor check and the fixed price in every ad.","copy":{"ads":[{"channel":"Google search ad","parts":[{"label":"Headline 1","text":"Make Your Will in an Evening","limit":30},{"label":"Headline 2","text":"A Solicitor Checks Every Will","limit":30},{"label":"Headline 3","text":"£90 for One, £140 for a Couple","limit":30},{"label":"Headline 4","text":"Plain-English Questions","limit":30},{"label":"Headline 5","text":"Pay When It's Ready to Check","limit":30},{"label":"Description 1","text":"Answer plain-English questions online. A solicitor checks your will before you sign.","limit":90},{"label":"Description 2","text":"For straightforward estates in England and Wales. Fixed price. Start the questions today.","limit":90}]},{"channel":"Facebook and Instagram ad","parts":[{"label":"Primary text","text":"No will? Answer plain-English questions this evening. A solicitor checks every will before you sign. £90, or £140 a couple.","limit":125},{"label":"Headline","text":"One evening. One will. Solicitor checked","limit":40},{"label":"Link description","text":"Pay only when it's ready","limit":30},{"label":"Button label","text":"Sign up","limit":null}]},{"channel":"Radio, 30 seconds","parts":[{"label":"Script","text":"[SFX: A quiet living room in the evening. A mug is set down. Soft laptop keys.]\nVOICE (calm, unhurried): The will you keep meaning to make could be written this evening.\nWith Plainpaper, you answer plain-English questions online and your will is drafted for you. A qualified solicitor checks every will before you sign.\nOne fixed price: ninety pounds for one person, a hundred and forty for a couple. You pay only when it's ready to be checked.\nFor straightforward estates in England and Wales.\nSearch Plainpaper and start the questions.\n[SFX: The laptop closes softly.]","limit":null}]}]},"art":"LOOK AND FEEL\nColours: warm off-white like good writing paper, deep ink blue for type, and one soft amber accent taken from lamplight. Type: a clear, friendly serif for headlines and a plain sans serif for prices and small print, set large with plenty of space. Photography: natural, unposed evening scenes in ordinary homes in England and Wales, lit by lamps, with no legal clichés such as gavels, wax seals or quill pens.\n\nGOOGLE SEARCH AD\nText only, so there is no picture. If image extensions are used, reuse the Facebook and Instagram photograph cropped square, with no text on it.\n\nFACEBOOK AND INSTAGRAM AD\nA person in their forties on a sofa at home in the evening, laptop on their knees and a mug beside them, relaxed and nearly finished. Signs of family life sit quietly in the background, so the home and children are felt without being the subject.\nLayout: the photograph fills a square frame, with the line 'One evening. One will. Solicitor checked.' in ink blue on an off-white band across the bottom third and the Plainpaper name small in the lower corner.\nImage prompt: Natural photograph of an adult in their mid forties sitting on a sofa in a modest British living room in the evening, working calmly on a laptop, mug of tea on a side table, warm lamplight, a child's drawing and a school bag softly out of focus behind, muted off-white and deep blue tones with an amber glow, shallow depth of field, candid and unposed, no text, no logos, square format.\n\nRADIO, 30 SECONDS\nVoice: one warm, steady adult voice with an unhurried, neutral British delivery, sounding like a knowledgeable friend rather than an announcer. Sound: a quiet living room in the evening, a mug set down, soft laptop keys, and the laptop closing at the end. No music bed, no stings and nothing sombre.","media":{"split":[{"channel":"Google search ad","percent":50,"why":"People searching for how to make a will are the closest to buying, so half the budget goes where intent is already there."},{"channel":"Facebook and Instagram ad","percent":35,"why":"It can be aimed at adults of 35 to 65 in England and Wales and is the main way to reach those who have a home or children but are not yet searching."},{"channel":"Radio, 30 seconds","percent":15,"why":"A small share buys a concentrated burst on one regional or digital station to build trust and prompt searches, since this budget cannot carry radio across England and Wales."}],"notes":"Run search for all 8 weeks and Facebook and Instagram throughout with fresh creative from week 5, placing radio in weeks 2 to 4 so its effect on searches for the name can be seen against week 1; the client must confirm whether radio production comes out of the £5,000. Measure questionnaires started, wills paid for and cost per paid will by channel, and watch searches for the Plainpaper name while radio is on air."},"check":"FIX BEFORE RUNNING\nNo ad part is over its character limit.\nRadio is not covered by the CAP Code: the script must meet the broadcast code (BCAP) and be cleared by Radiocentre before it airs.\n'Search Plainpaper' and the missing website address: add the confirmed address, and make sure a search for the name leads to the client.\n\nCHECK WITH THE CLIENT\n'Make Your Will in an Evening', 'this evening' and 'could be written this evening': needs evidence that a typical customer finishes the questions in one evening.\n'One evening. One will. Solicitor checked': could be read as the check also happening that evening. Confirm how long the check takes; if it is longer, change to 'One evening to write. Solicitor checked.' or state the turnaround on the landing page.\n'A Solicitor Checks Every Will' and 'A qualified solicitor checks every will': confirm every will is checked by a practising, regulated solicitor, with no exceptions.\n'£90 for One, £140 for a Couple', '£90, or £140 a couple' and 'Fixed price': confirm these include VAT and that there are no other unavoidable charges.\n'Pay When It's Ready to Check' and 'Pay only when it's ready': confirm no payment or card details are taken earlier.\n'Sign up': confirm the button leads straight to the questions and is an available button option.\n\nFINE AS IT IS\n'For straightforward estates in England and Wales': a clear limit on who it suits. The landing page should say early that people with trusts, a business or property abroad should see a solicitor in person.\n'Plain-English Questions' and 'your will is drafted for you': factual descriptions of the service.\nNo comparisons with competitors, no health or environmental claims, no dated offers, nothing aimed at children, no wording that calls it legal advice and no scare tactics.\n\nThis is a first check, not legal advice."}}; /*RECORDINGS*/
+
+  // ------------------------------------------------------------------- state
+  var state = { vars: clone(EXAMPLE), jobs: {}, isExample: true, jobno: "" };
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && saved.vars) {
+      state.vars = Object.assign(clone(EXAMPLE), saved.vars);
+      state.jobs = saved.jobs || {};
+      state.isExample = !!saved.isExample;
+      state.jobno = saved.jobno || "";
+    }
+  } catch (e) { /* no saved work: start from the example */ }
+  Object.keys(state.jobs).forEach(function (id) {       // nothing is still "working" after a reload
+    if (state.jobs[id].status === "working") state.jobs[id].status = state.jobs[id].text ? "done" : "waiting";
+  });
+  if (!state.jobno) state.jobno = newJobNo();
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function newJobNo() { var d = new Date(); return "J" + String(d.getFullYear()).slice(2) + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + Math.floor(100 + Math.random() * 900); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode: carry on unsaved */ } }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function gbp(n, dp) {
+    var neg = n < 0, a = Math.abs(n);
+    var d = dp != null ? dp : (a < 10 ? 2 : 0);
+    return (neg ? "−" : "") + "£" + a.toLocaleString("en-GB", { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+
+  // ------------------------------------------------------------------- costs
+  // Pure sums from the variables and what each specialist read and wrote.
+  function costs(vars, jobs) {
+    var t = vars.tier === "quick" ? "Quick" : vars.tier === "complex" ? "Complex" : "Default";
+    var pin = num(vars["p" + t + "In"]), pout = num(vars["p" + t + "Out"]), fx = num(vars.fx);
+    var rows = [], ai = 0, human = 0, allRun = true, priorOut = 0;
+    JOBS.forEach(function (j) {
+      var r = jobs[j.id] || {};
+      var ran = r.status === "done" && r.outChars > 0;
+      if (!ran) allRun = false;
+      // Forecast: the brief (about 1,600 characters) plus everything written before it.
+      var inChars = ran ? r.inChars : 1600 + priorOut;
+      var outChars = ran ? r.outChars : j.forecast;
+      priorOut += Math.min(outChars, 3000);
+      var tin = Math.round(inChars / 4), tout = Math.round(outChars / 4);
+      var cost = (tin * pin + tout * pout) / 1e6 * fx;
+      ai += cost; human += j.hours * num(vars.humanRate);
+      rows.push({ id: j.id, role: j.role, ran: ran, tin: tin, tout: tout, cost: cost, hours: j.hours, human: j.hours * num(vars.humanRate) });
+    });
+    var media = num(vars.media), time = num(vars.myHours) * num(vars.myRate);
+    var quote = num(vars.fee) + media + media * num(vars.mgmt) / 100;
+    return { rows: rows, ai: ai, allRun: allRun, human: human, media: media, time: time,
+      deliver: ai + media + time, quote: quote, handling: media * num(vars.mgmt) / 100,
+      margin: quote - media - ai, afterTime: quote - media - ai - time };
+  }
+
+  function renderCosts() {
+    var c = costs(state.vars, state.jobs), v = state.vars;
+    var sum = $("sum"); sum.textContent = "";
+    [["AI staff", gbp(c.ai), c.allRun ? "this run, at pay-by-use prices" : "forecast until every job has run"],
+     ["Cost to deliver", gbp(c.deliver), "AI, media and your " + num(v.myHours) + " hours"],
+     ["Quote to client", gbp(c.quote), "fee, media and handling"],
+     ["Left for you", gbp(c.margin), "after media and AI, before your time"],
+     ["Same jobs by people", gbp(c.human), c.rows.reduce(function (s, r) { return s + r.hours; }, 0) + " hours at " + gbp(num(v.humanRate)) + " an hour"]
+    ].forEach(function (t) {
+      var d = el("div"); d.appendChild(el("dt", null, t[0]));
+      var dd = el("dd", t[0] === "Left for you" && c.margin < 0 ? "neg" : null, t[1]); d.appendChild(dd);
+      dd.appendChild(el("small", null, t[2])); sum.appendChild(d);
+    });
+
+    var tb = $("ledger"); tb.textContent = "";
+    var head = el("thead"), hr = el("tr");
+    [["Line", ""], ["Detail", ""], ["By AI", "n"], ["By people", "n"]].forEach(function (h) { hr.appendChild(el("th", h[1], h[0])); });
+    head.appendChild(hr); tb.appendChild(head);
+    var body = el("tbody"); tb.appendChild(body);
+    function row(cls, a, b, x, y) {
+      var tr = el("tr", cls);
+      var td = el("td", null, a); tr.appendChild(td);
+      tr.appendChild(el("td", null, b)); tr.appendChild(el("td", "n", x)); tr.appendChild(el("td", "n", y));
+      body.appendChild(tr); return tr;
+    }
+    function sec(name) { var tr = el("tr", "sec"); var td = el("td", null, name); td.colSpan = 4; tr.appendChild(td); body.appendChild(tr); }
+    sec("The staff");
+    c.rows.forEach(function (r) {
+      row("", r.role, (r.ran ? "" : "Forecast: ") + r.tin.toLocaleString("en-GB") + " tokens read, " + r.tout.toLocaleString("en-GB") + " written",
+        gbp(r.cost, r.cost < 1 ? 3 : 2), gbp(r.human) + " (" + r.hours + " h)");
+    });
+    row("tot", "All seven jobs", "", gbp(c.ai, 2), gbp(c.human));
+    sec("Cost to deliver");
+    row("", "AI staff", "From above", gbp(c.ai, 2), "");
+    row("", "Your time", num(v.myHours) + " hours at " + gbp(num(v.myRate)) + " an hour", gbp(c.time), "");
+    row("", "Media spend", "Paid to the channels over " + num(v.weeks) + " week" + (num(v.weeks) === 1 ? "" : "s"), gbp(c.media), "");
+    row("tot", "Total cost to deliver", "", gbp(c.deliver), "");
+    sec("Quote to the client");
+    row("", "Creative fee", "Brief, strategy, ideas, copy and art direction", gbp(num(v.fee)), "");
+    row("", "Media, at cost", "", gbp(c.media), "");
+    row("", "Media handling", num(v.mgmt) + "% of the media budget", gbp(c.handling), "");
+    row("tot big", "Total to quote", "Before VAT", gbp(c.quote), "");
+    sec("What you keep");
+    row("", "After media and AI", "Quote less media and AI staff", gbp(c.margin), "").lastChild.previousSibling.className = "n" + (c.margin < 0 ? " neg" : "");
+    row("", "After paying yourself", "Less your " + num(v.myHours) + " hours", gbp(c.afterTime), "").lastChild.previousSibling.className = "n" + (c.afterTime < 0 ? " neg" : "");
+    var split = (state.jobs.media || {}).data;
+    if (split && split.split && split.split.length) {
+      sec("Where the media money goes");
+      split.split.forEach(function (s) {
+        var pct = num(s.percent);
+        row("", String(s.channel || ""), String(s.why || ""), gbp(c.media * pct / 100), pct + "%");
+      });
+    }
+  }
+
+  // ------------------------------------------------------------------ prompts
+  function chosenChannels() { return CHANNELS.filter(function (c) { return (state.vars.channels || []).indexOf(c.id) >= 0; }); }
+
+  function briefText() {
+    var v = state.vars;
+    return ["Client: " + v.client, "Advertising: " + v.product, "About it: " + v.about, "Audience: " + v.audience,
+      "Where: " + v.where, "The advertising must: " + v.goal, "Offer or main message: " + v.offer,
+      "What people should do next: " + v.action, "Tone of voice: " + v.tone, "Must include or avoid: " + v.must,
+      "Channels: " + chosenChannels().map(function (c) { return c.name; }).join("; "),
+      "Media budget: " + gbp(num(v.media)) + " in total over " + num(v.weeks) + " weeks"].join("\n");
+  }
+
+  function promptFor(job) {
+    var v = state.vars;
+    var p = "You work at " + (v.agency || "a small agency") + ", a one-person advertising agency in the UK where each job is done by an AI specialist. You are the " + job.role.toLowerCase() + ".\n\n" +
+      "Rules for everything you write: British English. Be specific to this client and do not pad. Never invent facts, prices, statistics, awards, testimonials or research; if something is needed and missing, say it must be confirmed with the client.\n\n" +
+      "THE CLIENT'S DETAILS\n" + briefText() + "\n";
+    JOBS.some(function (j) {
+      if (j.id === job.id) return true;
+      var r = state.jobs[j.id];
+      if (r && r.status === "done" && r.text) p += "\nFROM THE " + j.role.toUpperCase() + "\n" + r.text.slice(0, 3000) + "\n";
+      return false;
+    });
+    if (job.kind === "ads") {
+      p += "\nYOUR JOB\nWrite the finished ads on the creative director's recommended route, one ad for each of these channels:\n" +
+        chosenChannels().map(function (c) { return "- " + c.name + ": " + c.spec; }).join("\n") +
+        "\nCount characters carefully, spaces included; never exceed a limit.\n" +
+        'Reply with JSON only, no other words, in exactly this shape: {"ads":[{"channel":"<channel name as given>","parts":[{"label":"Headline 1","text":"...","limit":30}]}]}. ' +
+        "Use the limit number given for each part, or null where there is no limit.";
+    } else if (job.kind === "media") {
+      p += "\nYOUR JOB\nSplit the media budget across the channels above. Percentages are whole numbers that add up to 100. Give one sentence of reasoning per channel. Do not quote audience sizes, click costs or other figures you have not been given.\n" +
+        'Reply with JSON only, no other words, in exactly this shape: {"split":[{"channel":"<channel name>","percent":40,"why":"..."}],"notes":"<two sentences on timing across the weeks and what to measure>"}.';
+    } else {
+      p += "\nYOUR JOB\n" + job.ask + "\nPlain text only: no markdown, asterisks or hash signs. Put each heading on its own line in CAPITALS.";
+    }
+    return p;
+  }
+
+  function parseJson(text) {
+    var a = text.indexOf("{"), b = text.lastIndexOf("}");
+    if (a < 0 || b <= a) return null;
+    try { return JSON.parse(text.slice(a, b + 1)); } catch (e) { return null; }
+  }
+
+  // ------------------------------------------------------------------ drawing
+  // Everything the AI writes goes in as text, never as markup.
+  function drawText(box, text) {
+    box.textContent = "";
+    String(text || "").split(/\n+/).forEach(function (line) {
+      var s = line.trim(); if (!s) return;
+      var heading = s.length <= 60 && /[A-Z]/.test(s) && s === s.toUpperCase();
+      box.appendChild(el(heading ? "h4" : "p", null, heading ? s.replace(/:$/, "") : s));
+    });
+  }
+
+  function drawAds(box, data, example) {
+    box.textContent = "";
+    if (example) { var flag = el("p"); flag.appendChild(el("span", "example", "Example of the output")); box.appendChild(flag); }
+    var grid = el("div", "ads");
+    (data.ads || []).forEach(function (ad) {
+      var card = el("div", "ad");
+      card.appendChild(el("h4", null, String(ad.channel || "Ad")));
+      (ad.parts || []).forEach(function (pt) {
+        var text = String(pt.text == null ? "" : pt.text), limit = parseInt(pt.limit, 10);
+        var part = el("div", "part"), lab = el("div", "lab");
+        lab.appendChild(el("span", null, String(pt.label || "")));
+        if (limit > 0) {
+          var over = text.length - limit;
+          lab.appendChild(el("span", "count " + (over > 0 ? "over" : "ok"), text.length + " / " + limit + (over > 0 ? ", " + over + " over" : "")));
+        } else {
+          lab.appendChild(el("span", "count", text.trim().split(/\s+/).filter(Boolean).length + " words"));
+        }
+        part.appendChild(lab); part.appendChild(el("p", "txt", text));
+        card.appendChild(part);
+      });
+      grid.appendChild(card);
+    });
+    box.appendChild(grid);
+  }
+
+  function drawMedia(box, data) {
+    box.textContent = "";
+    var media = num(state.vars.media);
+    (data.split || []).forEach(function (s) {
+      var pct = num(s.percent);
+      box.appendChild(el("h4", null, String(s.channel || "") + ": " + pct + "%, " + gbp(media * pct / 100)));
+      box.appendChild(el("p", null, String(s.why || "")));
+    });
+    if (data.notes) { box.appendChild(el("h4", null, "TIMING AND MEASUREMENT")); box.appendChild(el("p", null, String(data.notes))); }
+  }
+
+  function plain(job) {     // a job's output as text, for copying
+    var r = state.jobs[job.id]; if (!r || !r.text) return "";
+    if (job.kind === "ads" && r.data) {
+      return (r.data.ads || []).map(function (ad) {
+        return String(ad.channel).toUpperCase() + "\n" + (ad.parts || []).map(function (p) { return p.label + ": " + p.text; }).join("\n");
+      }).join("\n\n");
+    }
+    if (job.kind === "media" && r.data) {
+      return (r.data.split || []).map(function (s) { return s.channel + ": " + s.percent + "% (" + gbp(num(state.vars.media) * num(s.percent) / 100) + "). " + s.why; }).join("\n") + (r.data.notes ? "\n" + r.data.notes : "");
+    }
+    return r.text;
+  }
+
+  var LABEL = { waiting: "Waiting", working: "Working", done: "Done", failed: "Didn't finish" };
+  function renderJob(job) {
+    var r = state.jobs[job.id] || { status: "waiting" };
+    var card = $("job-" + job.id);
+    card.dataset.status = r.status;
+    card.querySelector(".pill").textContent = LABEL[r.status] || "Waiting";
+    var out = card.querySelector(".out");
+    if (r.status === "failed") { out.textContent = ""; out.appendChild(el("p", null, r.error || "Something went wrong. Press Redo to try again.")); }
+    else if (job.kind === "ads" && r.data) drawAds(out, r.data, false);
+    else if (job.kind === "ads" && !r.text && state.isExample && state.vars.client === EXAMPLE.client) drawAds(out, EXAMPLE_ADS, true);
+    else if (job.kind === "media" && r.data) drawMedia(out, r.data);
+    else if (r.text && (job.kind === "text" || r.status === "done")) drawText(out, r.text);
+    else if (r.status === "working") { out.textContent = ""; out.appendChild(el("p", null, r.text ? "Writing…" : "Thinking…")); }
+    else out.textContent = "";
+    var foot = card.querySelector(".meta");
+    foot.textContent = r.status === "done" ? (r.recorded ? "Recording \u00B7 " : "") + Math.round(r.inChars / 4).toLocaleString("en-GB") + " tokens read, " + Math.round(r.outChars / 4).toLocaleString("en-GB") + " written" + (r.recorded ? "" : ", " + Math.round((r.ms || 0) / 1000) + "s") : "";
+    card.querySelector(".copy").hidden = !(r.status === "done");
+    card.querySelector(".redo").textContent = r.status === "done" || r.status === "failed" ? "Redo" : "Run this job";
+  }
+
+  function buildStaff() {
+    var host = $("staff");
+    JOBS.forEach(function (job, i) {
+      var card = el("article", "job"); card.id = "job-" + job.id;
+      var head = el("div", "job-head"), h = el("h3");
+      h.appendChild(el("small", null, "0" + (i + 1))); h.appendChild(document.createTextNode(job.role));
+      head.appendChild(h); head.appendChild(el("span", "pill", "Waiting"));
+      card.appendChild(head); card.appendChild(el("p", "does", job.does));
+      card.appendChild(el("div", "out"));
+      var foot = el("div", "job-foot");
+      foot.appendChild(el("span", "meta")); foot.appendChild(el("span", "spacer"));
+      var copy = el("button", "btn sm copy", "Copy"); copy.type = "button";
+      copy.addEventListener("click", function () { copyText(plain(job), copy); });
+      var redo = el("button", "btn sm redo", "Run this job"); redo.type = "button";
+      redo.addEventListener("click", function () { runOne(job, true); });
+      foot.appendChild(copy); foot.appendChild(redo);
+      card.appendChild(foot); host.appendChild(card);
+      renderJob(job);
+    });
+  }
+
+  function copyText(text, btn) {
+    var was = btn.textContent;
+    var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = was; }, 1800); };
+    try { navigator.clipboard.writeText(text).then(function () { done("Copied"); }, function () { done("Couldn't copy"); }); }
+    catch (e) { done("Couldn't copy"); }
+  }
+
+  // ------------------------------------------------------------------ running
+  var samplePromise = null, running = null;
+  function getSample() {
+    if (!samplePromise) samplePromise = (window.claude && window.claude.use) ? window.claude.use("sample").catch(function () { return null; }) : Promise.resolve(null);
+    return samplePromise;
+  }
+  function notice(msg) { var n = $("notice"); n.textContent = msg || ""; n.hidden = !msg; }
+  function busy(on) {
+    $("run").disabled = on; $("stop").hidden = !on;
+    document.querySelectorAll(".redo").forEach(function (b) { b.disabled = on; });
+  }
+
+  // Which example client, if any, the brief still matches exactly.
+  function matchExample() {
+    var found = "";
+    Object.keys(EXAMPLES).forEach(function (id) {
+      var ex = EXAMPLES[id];
+      var same = BRIEF_KEYS.every(function (k) { return String(state.vars[k]) === String(ex[k]); }) &&
+        (state.vars.channels || []).slice().sort().join() === ex.channels.slice().sort().join();
+      if (same) found = id;
+    });
+    return found;
+  }
+
+  // Replay one recorded job: the words arrive over a second or so, then it is done.
+  function replay(job, rec, signal) {
+    var prompt = promptFor(job);
+    var full = job.kind === "text" ? String(rec[job.id] || "") : JSON.stringify(rec[job.id]);
+    var r = state.jobs[job.id] = { status: "working", text: "", inChars: prompt.length, outChars: 0, recorded: true };
+    renderJob(job);
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var steps = still ? 1 : 24, i = 0;
+    return new Promise(function (resolve, reject) {
+      (function tick() {
+        if (signal.aborted) { delete state.jobs[job.id]; renderJob(job); renderCosts(); save(); return reject({ stopped: true }); }
+        i += 1;
+        r.text = full.slice(0, Math.ceil(full.length * i / steps));
+        if (job.kind === "text") renderJob(job);
+        if (i < steps) return setTimeout(tick, 60);
+        r.text = full; r.outChars = full.length; r.ms = 0;
+        if (job.kind !== "text") r.data = rec[job.id];
+        r.status = "done"; renderJob(job); renderCosts(); save(); resolve();
+      })();
+    });
+  }
+
+  function runJob(job, sample, signal, fresh) {
+    var prompt = promptFor(job), started = Date.now();
+    var r = state.jobs[job.id] = { status: "working", text: "", inChars: prompt.length, outChars: 0 };
+    renderJob(job);
+    var opts = { signal: signal, modelTier: state.vars.tier || "default",
+      onText: function (t) { r.text = t.text || ""; if (job.kind === "text") renderJob(job); else if (r.text.length < 40) renderJob(job); } };
+    if (fresh) opts.cache = false;
+    return sample(prompt, opts).then(function (res) {
+      r.text = (res && res.text) || r.text; r.outChars = r.text.length; r.ms = Date.now() - started;
+      if (!r.text.trim()) throw { message: "The answer came back empty." };
+      if (job.kind !== "text") {
+        r.data = parseJson(r.text);
+        var ok = r.data && (job.kind === "ads" ? Array.isArray(r.data.ads) : Array.isArray(r.data.split));
+        if (!ok) r.data = null;      // shown as plain text instead
+      }
+      r.status = "done";
+    }, function (err) {
+      r.status = "failed";
+      var code = err && err.code;
+      r.error = code === "not_granted" ? "Claude was not given permission to run the staff here. Open the page in Claude and allow it when asked."
+        : code === "rate_limited" ? "You have reached a usage limit for now. Wait a while, then press Redo."
+        : signal.aborted ? "Stopped." : "This job did not finish" + (err && err.message ? " (" + err.message + ")" : "") + ". Press Redo to try again.";
+      throw err;
+    }).finally(function () { renderJob(job); renderCosts(); save(); });
+  }
+
+  function start(jobs, fresh) {
+    if (running) return;
+    if (!chosenChannels().length) { notice("Tick at least one place for the ads to run, then try again."); return; }
+    notice(""); running = new AbortController(); busy(true);
+    var signal = running.signal;
+    $("said").textContent = "";
+    getSample().then(function (sample) {
+      var step, finished;
+      if (sample) {
+        step = function (job) { return runJob(job, sample, signal, fresh); };
+        finished = jobs.length > 1 ? "All seven jobs done." : "Done.";
+      } else {
+        var rec = RECORDINGS[matchExample()];
+        if (!rec) {
+          notice("The AI staff can only work live when this page is open in Claude, signed in. Outside Claude you can watch a recording: choose one of the four example clients and leave its brief as it is.");
+          return;
+        }
+        notice("Recording. The staff can't work live outside Claude, so this replays what they wrote earlier for this example client. Open the page in Claude to run them live on any brief.");
+        step = function (job) { return replay(job, rec, signal); };
+        finished = "Recording finished.";
+      }
+      return jobs.reduce(function (chain, job) {
+        return chain.then(function () { if (signal.aborted) throw { stopped: true }; return step(job); });
+      }, Promise.resolve()).then(function () { $("said").textContent = finished; });
+    }).catch(function () { $("said").textContent = signal.aborted ? "Stopped." : "Stopped at a job that didn't finish."; })
+      .finally(function () { running = null; busy(false); });
+  }
+  function runOne(job, fresh) { start([job], fresh); }
+
+  // ------------------------------------------------------------------- wiring
+  function fillForm() {
+    document.querySelectorAll("[data-k]").forEach(function (f) { var v = state.vars[f.dataset.k]; f.value = v == null ? "" : v; });
+    var host = $("channels"); host.textContent = "";
+    CHANNELS.forEach(function (c) {
+      var lab = el("label"), box = el("input"); box.type = "checkbox"; box.id = "ch-" + c.id;
+      box.checked = (state.vars.channels || []).indexOf(c.id) >= 0;
+      box.addEventListener("change", function () {
+        var set = (state.vars.channels || []).filter(function (x) { return x !== c.id; });
+        if (box.checked) set.push(c.id);
+        state.vars.channels = set; changed();
+      });
+      lab.appendChild(box); lab.appendChild(document.createTextNode(c.name)); host.appendChild(lab);
+    });
+    header();
+  }
+  function header() {
+    $("agency-title").textContent = state.vars.agency || "Your agency";
+    $("jobno").textContent = state.jobno + (state.vars.client ? " · " + state.vars.client : "");
+    $("example-flag").hidden = !state.isExample;
+  }
+  function changed() { header(); renderCosts(); save(); }
+
+  $("brief").addEventListener("submit", function (e) { e.preventDefault(); });
+  $("brief").addEventListener("input", function (e) {
+    var k = e.target.dataset && e.target.dataset.k; if (!k) return;
+    state.vars[k] = e.target.type === "number" ? e.target.value : e.target.value;
+    changed();
+  });
+  $("clear").addEventListener("click", function () {
+    Object.assign(state.vars, BLANK); state.vars.channels = []; state.jobs = {}; state.isExample = false; state.jobno = newJobNo();
+    fillForm(); JOBS.forEach(renderJob); changed(); $("client").focus();
+  });
+  // Load an example client and campaign. Your agency settings, fees and prices stay as you set them.
+  $("example").addEventListener("change", function () {
+    var pick = EXAMPLES[this.value]; this.value = "";
+    if (!pick || running) return;
+    BRIEF_KEYS.forEach(function (k) { state.vars[k] = pick[k]; });
+    state.vars.channels = pick.channels.slice(); state.jobs = {}; state.isExample = true; state.jobno = newJobNo();
+    fillForm(); JOBS.forEach(renderJob); changed();
+  });
+  $("run").addEventListener("click", function () { start(JOBS, false); });
+  $("stop").addEventListener("click", function () { if (running) running.abort(); });
+  $("copyall").addEventListener("click", function () {
+    var v = state.vars, c = costs(v, state.jobs);
+    var pack = [(v.agency || "") + ": campaign pack " + state.jobno, "", "THE BRIEF", briefText(), ""];
+    JOBS.forEach(function (j) { var t = plain(j); if (t) pack.push("=== " + j.role.toUpperCase() + " ===", t, ""); });
+    pack.push("=== COSTS ===", "AI staff: " + gbp(c.ai, 2), "Your time: " + gbp(c.time), "Media spend: " + gbp(c.media),
+      "Cost to deliver: " + gbp(c.deliver), "Quote to client (before VAT): " + gbp(c.quote), "Left after media and AI: " + gbp(c.margin));
+    copyText(pack.join("\n"), $("copyall"));
+  });
+
+  fillForm(); buildStaff(); renderCosts();
+})();
+</script>
+</body>
+</html>

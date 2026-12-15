@@ -1,0 +1,106 @@
+{
+ "account": "BACKGROUND\nPlainpaper is an online service for making a simple will yourself. You answer plain-English questions, the will is drafted for you, and a qualified solicitor checks it before you sign. It costs a fixed £90 for one person or £140 for a couple, and is for straightforward estates in England and Wales.\n\nOBJECTIVE\nGet people to buy. The action is to start the questions on the website, paying only when the will is ready to be checked.\n\nAUDIENCE\nAdults of 35 to 65 in England and Wales who have a home or children and no will. They are put off by the cost and by not knowing where to start.\n\nSINGLE-MINDED PROPOSITION\nA checked will in an evening, at a fixed price.\n\nREASONS TO BELIEVE\nPlain-English questions, so there is an obvious place to start.\nA qualified solicitor checks every will before signing.\nOne fixed price, known in advance: £90 or £140.\nNothing to pay until the will is ready to be checked.\n\nTONE\nCalm and expert. Reassuring, never urgent.\n\nMANDATORIES\nSay a solicitor checks every will.\nDo not call it legal advice.\nDo not say or imply it suits everyone; say it is for straightforward estates in England and Wales.\nNo scare tactics about dying.\n\nOPEN QUESTIONS\nThe website address to use in every ad.\nWhether £90 and £140 include VAT, and whether there are any other charges.\nHow long the solicitor's check takes, and so whether 'in an evening' covers the check or only the writing.\nEvidence that a typical customer finishes the questions in one evening.\nWho the solicitors are and how their qualification and regulation should be described.\nExactly when payment is taken.\nWhether the £5,000 has to cover radio production as well as airtime.\nAny regulatory wording the client must show.",
+ "strategy": "AUDIENCE INSIGHT\nThese people do not need persuading that a will matters. They have a home or children and already know. What stops them is that the job looks expensive and shapeless: an unknown bill and no obvious first step. So it stays on the list.\n\nWHAT WE ARE UP AGAINST\nThe real competitor is putting it off, not another provider. Behind that sit two doubts. One is that a solicitor's office means an open-ended cost. The other is that doing it yourself online means nobody qualified has looked at it.\n\nPOSITIONING\nFor people with straightforward estates in England and Wales, Plainpaper is the do-it-yourself will that a qualified solicitor checks before you sign. It is the small, defined version of a job they thought was large: one evening, one fixed price, one clear starting point.\n\nMESSAGE ORDER\n1. It is one evening's work, starting with plain-English questions.\n2. A solicitor checks every will before you sign.\n3. The price is fixed: £90 for one person, £140 for a couple.\n4. You pay only when the will is ready to be checked.\n5. It is for straightforward estates in England and Wales.\n6. Start the questions on the website.\n\nWHAT EACH CHANNEL IS FOR\nGoogle search ad: catch people at the moment they finally look for a way to make a will, and answer cost and trust in the headlines. This is where most sales should come from.\nFacebook and Instagram ad: reach homeowners and parents of 35 to 65 who are not searching yet, and make the job feel small enough to start tonight.\nRadio, 30 seconds: lend a calm, credible voice to the solicitor check and the fixed price, and prompt a search for the name later that day.",
+ "creative": "ROUTE 1: ONE EVENING\nThe job people have put off for years turns out to fit into a single quiet evening at home. Every ad shows or sounds like that evening: sofa, laptop, a cup of tea, and a will written by bedtime with a solicitor's check to follow.\nLine: One evening. One will. Solicitor checked.\nIt shrinks a job this audience believes is big and costly into something they can picture doing tonight.\n\nROUTE 2: QUESTION ONE\nNot knowing where to start is answered by showing the start: the first plain-English question, exactly as it appears on screen. The campaign invites people to answer one question and let the rest follow.\nLine: Start with question one.\nIt speaks directly to people who have a home or children and are stalled at the first step rather than against the idea.\n\nROUTE 3: THE SECOND PAIR OF EYES\nYou do the writing; someone qualified does the checking. The work centres on the moment a solicitor reads the will before it is signed, the thing a plain do-it-yourself will does not have.\nLine: You write it. A solicitor checks it.\nIt reassures careful people who like the fixed price but would not trust a will nobody qualified has read.\n\nRECOMMENDED ROUTE\nRoute 1, One Evening. It carries the client's main message most directly and gives all three channels the same simple picture, while leaving room for the solicitor check and the fixed price in every ad.",
+ "copy": {
+  "ads": [
+   {
+    "channel": "Google search ad",
+    "parts": [
+     {
+      "label": "Headline 1",
+      "text": "Make Your Will in an Evening",
+      "limit": 30
+     },
+     {
+      "label": "Headline 2",
+      "text": "A Solicitor Checks Every Will",
+      "limit": 30
+     },
+     {
+      "label": "Headline 3",
+      "text": "£90 for One, £140 for a Couple",
+      "limit": 30
+     },
+     {
+      "label": "Headline 4",
+      "text": "Plain-English Questions",
+      "limit": 30
+     },
+     {
+      "label": "Headline 5",
+      "text": "Pay When It's Ready to Check",
+      "limit": 30
+     },
+     {
+      "label": "Description 1",
+      "text": "Answer plain-English questions online. A solicitor checks your will before you sign.",
+      "limit": 90
+     },
+     {
+      "label": "Description 2",
+      "text": "For straightforward estates in England and Wales. Fixed price. Start the questions today.",
+      "limit": 90
+     }
+    ]
+   },
+   {
+    "channel": "Facebook and Instagram ad",
+    "parts": [
+     {
+      "label": "Primary text",
+      "text": "No will? Answer plain-English questions this evening. A solicitor checks every will before you sign. £90, or £140 a couple.",
+      "limit": 125
+     },
+     {
+      "label": "Headline",
+      "text": "One evening. One will. Solicitor checked",
+      "limit": 40
+     },
+     {
+      "label": "Link description",
+      "text": "Pay only when it's ready",
+      "limit": 30
+     },
+     {
+      "label": "Button label",
+      "text": "Sign up",
+      "limit": null
+     }
+    ]
+   },
+   {
+    "channel": "Radio, 30 seconds",
+    "parts": [
+     {
+      "label": "Script",
+      "text": "[SFX: A quiet living room in the evening. A mug is set down. Soft laptop keys.]\nVOICE (calm, unhurried): The will you keep meaning to make could be written this evening.\nWith Plainpaper, you answer plain-English questions online and your will is drafted for you. A qualified solicitor checks every will before you sign.\nOne fixed price: ninety pounds for one person, a hundred and forty for a couple. You pay only when it's ready to be checked.\nFor straightforward estates in England and Wales.\nSearch Plainpaper and start the questions.\n[SFX: The laptop closes softly.]",
+      "limit": null
+     }
+    ]
+   }
+  ]
+ },
+ "art": "LOOK AND FEEL\nColours: warm off-white like good writing paper, deep ink blue for type, and one soft amber accent taken from lamplight. Type: a clear, friendly serif for headlines and a plain sans serif for prices and small print, set large with plenty of space. Photography: natural, unposed evening scenes in ordinary homes in England and Wales, lit by lamps, with no legal clichés such as gavels, wax seals or quill pens.\n\nGOOGLE SEARCH AD\nText only, so there is no picture. If image extensions are used, reuse the Facebook and Instagram photograph cropped square, with no text on it.\n\nFACEBOOK AND INSTAGRAM AD\nA person in their forties on a sofa at home in the evening, laptop on their knees and a mug beside them, relaxed and nearly finished. Signs of family life sit quietly in the background, so the home and children are felt without being the subject.\nLayout: the photograph fills a square frame, with the line 'One evening. One will. Solicitor checked.' in ink blue on an off-white band across the bottom third and the Plainpaper name small in the lower corner.\nImage prompt: Natural photograph of an adult in their mid forties sitting on a sofa in a modest British living room in the evening, working calmly on a laptop, mug of tea on a side table, warm lamplight, a child's drawing and a school bag softly out of focus behind, muted off-white and deep blue tones with an amber glow, shallow depth of field, candid and unposed, no text, no logos, square format.\n\nRADIO, 30 SECONDS\nVoice: one warm, steady adult voice with an unhurried, neutral British delivery, sounding like a knowledgeable friend rather than an announcer. Sound: a quiet living room in the evening, a mug set down, soft laptop keys, and the laptop closing at the end. No music bed, no stings and nothing sombre.",
+ "media": {
+  "split": [
+   {
+    "channel": "Google search ad",
+    "percent": 50,
+    "why": "People searching for how to make a will are the closest to buying, so half the budget goes where intent is already there."
+   },
+   {
+    "channel": "Facebook and Instagram ad",
+    "percent": 35,
+    "why": "It can be aimed at adults of 35 to 65 in England and Wales and is the main way to reach those who have a home or children but are not yet searching."
+   },
+   {
+    "channel": "Radio, 30 seconds",
+    "percent": 15,
+    "why": "A small share buys a concentrated burst on one regional or digital station to build trust and prompt searches, since this budget cannot carry radio across England and Wales."
+   }
+  ],
+  "notes": "Run search for all 8 weeks and Facebook and Instagram throughout with fresh creative from week 5, placing radio in weeks 2 to 4 so its effect on searches for the name can be seen against week 1; the client must confirm whether radio production comes out of the £5,000. Measure questionnaires started, wills paid for and cost per paid will by channel, and watch searches for the Plainpaper name while radio is on air."
+ },
+ "check": "FIX BEFORE RUNNING\nNo ad part is over its character limit.\nRadio is not covered by the CAP Code: the script must meet the broadcast code (BCAP) and be cleared by Radiocentre before it airs.\n'Search Plainpaper' and the missing website address: add the confirmed address, and make sure a search for the name leads to the client.\n\nCHECK WITH THE CLIENT\n'Make Your Will in an Evening', 'this evening' and 'could be written this evening': needs evidence that a typical customer finishes the questions in one evening.\n'One evening. One will. Solicitor checked': could be read as the check also happening that evening. Confirm how long the check takes; if it is longer, change to 'One evening to write. Solicitor checked.' or state the turnaround on the landing page.\n'A Solicitor Checks Every Will' and 'A qualified solicitor checks every will': confirm every will is checked by a practising, regulated solicitor, with no exceptions.\n'£90 for One, £140 for a Couple', '£90, or £140 a couple' and 'Fixed price': confirm these include VAT and that there are no other unavoidable charges.\n'Pay When It's Ready to Check' and 'Pay only when it's ready': confirm no payment or card details are taken earlier.\n'Sign up': confirm the button leads straight to the questions and is an available button option.\n\nFINE AS IT IS\n'For straightforward estates in England and Wales': a clear limit on who it suits. The landing page should say early that people with trusts, a business or property abroad should see a solicitor in person.\n'Plain-English Questions' and 'your will is drafted for you': factual descriptions of the service.\nNo comparisons with competitors, no health or environmental claims, no dated offers, nothing aimed at children, no wording that calls it legal advice and no scare tactics.\n\nThis is a first check, not legal advice."
+}

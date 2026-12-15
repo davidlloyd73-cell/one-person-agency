@@ -1,0 +1,101 @@
+{
+ "account": "BACKGROUND\nElm Tree Surgery is an NHS general practice with about 11,000 registered patients. Patients can ask for help through an online form on the practice website or in the NHS App, open 8am to 6.30pm on weekdays. Many still ring at 8am and queue.\n\nOBJECTIVE\nGet more registered patients to send routine requests through the online form instead of phoning at 8am.\n\nAUDIENCE\nRegistered patients of working age, and relatives who help older patients. Both ring at 8am today.\n\nSINGLE-MINDED PROPOSITION\nSkip the 8am phone queue: send the form and a clinician reads it the same working day.\n\nREASONS TO BELIEVE\nA clinician reads every form the same working day.\nThe patient gets a reply by text or phone, or an appointment if they need one.\nThe form is on the practice website and in the NHS App, open 8am to 6.30pm on weekdays.\n\nTONE\nWarm and plain-spoken.\n\nMANDATORIES\nSay the phones stay open for those who cannot use the form and for anything urgent.\nSay emergencies are 999.\nNo promises about appointment times. No clinical advice. Nothing that blames patients for phoning.\nFacebook and Instagram ad, email, poster. £250 media in total over 6 weeks.\n\nOPEN QUESTIONS\nThe exact web address of the form, and whether the poster can carry a QR code.\nWhether a form sent late in the day is still read that day, or whether there is a cut-off.\nWhether a relative may send the form on a patient's behalf, and how.\nWhether the practice may email patients about this, and through which system.\nHow Facebook and Instagram ads can be limited to the practice area without using patient data.\nRules on using the NHS logo and colours.",
+ "strategy": "AUDIENCE INSIGHT\nPeople ring at 8am because it is the way they know, not because they like it. For someone due at work, or ringing on behalf of a parent, the wait lands at the worst moment of the day. They will only switch if they trust that a form is actually read by someone who can help, and is not a way of being kept at arm's length.\n\nWHAT WE ARE UP AGAINST\nHabit, first of all. Then doubt: a fear that a form goes into a void, or that it is second best to speaking to a person. Some will also worry the phones are being taken away. We must answer all three without suggesting anyone was wrong to phone.\n\nPOSITIONING\nThe online form is another door into the same practice, and for routine requests it spares you the 8am queue. It is an addition to the phone, never a replacement.\n\nMESSAGE ORDER\n1. Skip the 8am phone queue.\n2. A clinician reads every form the same working day.\n3. You get a reply by text or phone, or an appointment if you need one.\n4. Where to find it: practice website or NHS App, weekdays 8am to 6.30pm.\n5. Phones stay open for those who need them. Emergencies are 999.\n\nWHAT EACH CHANNEL IS FOR\nFacebook and Instagram ad: reach working-age patients and relatives on their phones, away from the surgery, and take them straight to the form.\nEmail: explain the whole process once, calmly, to patients the practice can already contact, with one button to the form.\nPoster or print ad: catch people in the waiting room and at the desk, where the reassurance about the phones matters most, and where relatives of older patients will see it.",
+ "creative": "ROUTE 1: SKIP THE 8AM QUEUE\nWe name the one thing every patient recognises, the 8am wait on the phone, and offer a plain way round it. The proof follows at once: a clinician reads every form the same working day.\nLine: Skip the 8am queue. Send the form.\nIt speaks to working people and helping relatives at the exact point that costs them time, without telling them off for phoning.\n\nROUTE 2: SOMEONE READS IT\nWe show what happens after you press send: a clinician reads your form that same working day and the practice comes back to you. The campaign follows the form's journey from your phone to a real person.\nLine: Every form read the same working day.\nIt answers the doubt that an online form disappears unread, which is what holds this audience back.\n\nROUTE 3: TWO WAYS IN\nWe put the form and the phone side by side as two equal doors into the practice, and let people choose. The form is shown as the handy one for routine requests, the phone as always there.\nLine: Form or phone. Both reach us.\nIt reassures relatives of older patients that nothing is being taken away.\n\nRECOMMENDED ROUTE\nRoute 1, Skip the 8am queue. It leads with the client's own offer and the benefit this audience feels most, and it leaves room to carry the same-day reading from Route 2 and the open phone lines from Route 3 as support.",
+ "copy": {
+  "ads": [
+   {
+    "channel": "Facebook and Instagram ad",
+    "parts": [
+     {
+      "label": "Primary text",
+      "text": "Skip the 8am queue. Send our online form and a clinician reads it the same working day. Phones stay open. Emergency? 999.",
+      "limit": 125
+     },
+     {
+      "label": "Headline",
+      "text": "Skip the 8am queue. Send the form.",
+      "limit": 40
+     },
+     {
+      "label": "Link description",
+      "text": "Open weekdays, 8am to 6.30pm",
+      "limit": 30
+     },
+     {
+      "label": "Button label",
+      "text": "Learn more",
+      "limit": null
+     }
+    ]
+   },
+   {
+    "channel": "Email",
+    "parts": [
+     {
+      "label": "Subject line",
+      "text": "A way to reach us without the 8am phone queue",
+      "limit": 50
+     },
+     {
+      "label": "Preview text",
+      "text": "Send our online form and a clinician reads it the same working day.",
+      "limit": 90
+     },
+     {
+      "label": "Body",
+      "text": "Dear patient,\n\nIf you would rather not wait on the phone at 8am, there is another way to reach us for routine requests.\n\nFill in our online form on the practice website or in the NHS App. It is open from 8am to 6.30pm on weekdays, so you can send it from home, from work or on the way in. There is no need to ring first. A clinician reads every form the same working day. We then reply by text or phone, or offer you an appointment if you need one.\n\nOur phone lines stay open for anyone who cannot use the form, and for anything urgent. In an emergency, always call 999.\n\nWith best wishes,\nElm Tree Surgery",
+      "limit": null
+     },
+     {
+      "label": "Button label",
+      "text": "Open the online form",
+      "limit": null
+     }
+    ]
+   },
+   {
+    "channel": "Poster or print ad",
+    "parts": [
+     {
+      "label": "Headline",
+      "text": "Skip the 8am queue. Send the form.",
+      "limit": null
+     },
+     {
+      "label": "Body copy",
+      "text": "For routine requests, use our online form on the practice website or in the NHS App, weekdays 8am to 6.30pm. A clinician reads every form the same working day. We reply by text or phone.",
+      "limit": null
+     },
+     {
+      "label": "Sign-off line",
+      "text": "Prefer to phone? Our lines stay open. In an emergency, call 999.",
+      "limit": null
+     }
+    ]
+   }
+  ]
+ },
+ "art": "LOOK AND FEEL\nColours: a calm mid blue and white, with one warm accent such as a soft yellow for the button and the 8am clock. Whether NHS blue and the NHS logo may be used must be confirmed with the client. Type: a clean, rounded sans serif, large and dark on light, set in sentence case. Photography: natural daylight, ordinary homes and kitchens, hands and phones in close-up, nothing clinical and no stock-photo smiles.\n\nFACEBOOK AND INSTAGRAM AD\nA phone lies on a kitchen table beside a mug of tea, its screen showing a short form being sent, while a wall clock behind reads eight o'clock. The morning is calm because the request is already on its way.\nLayout: square image with the phone in the lower two thirds, the clock soft in the background, and clear space top left for the practice name only, with no other words on the image.\nImage prompt: Close-up photograph of a smartphone on a wooden kitchen table next to a mug of tea, a hand just lifting away from the screen, the screen showing a plain generic form with a send button, a simple wall clock reading eight o'clock out of focus behind, soft morning daylight, warm and calm, mid blue and white tones with a touch of soft yellow, no logos, no readable text, no faces, square format.\n\nEMAIL\nA slim banner at the top carries the same phone and mug in a wider crop, so the email is recognisably the same campaign as the ad. Below it the message is plain text, as a letter from the practice would be.\nLayout: banner, then subject as a heading, short paragraphs in a single column, one yellow button to the form, then the phone and 999 lines in a blue-tinted panel at the foot.\nImage prompt: Wide banner photograph of a smartphone and a mug of tea on a wooden kitchen table in soft morning daylight, shallow depth of field, calm mid blue and white tones with a touch of soft yellow, generous empty space on the right, no logos, no readable text, no people, wide letterbox format.\n\nPOSTER OR PRINT AD\nA large, simple clock face set at eight o'clock sits at the top, and the headline beneath it does the talking. The clock stands for the moment everyone in the waiting room knows.\nLayout: A3 or A4 portrait with the clock in the top third, the headline large in the middle, the body copy below, a white box bottom right for a QR code to the form if the client confirms one, and the sign-off line in a solid blue band across the foot.\nImage prompt: Flat, friendly illustration of a round wall clock showing eight o'clock, soft yellow face with dark blue hands, on a plain white background with a mid blue border, simple shapes, no numerals other than plain tick marks, no logos, no text, no people, portrait format with empty space below.",
+ "media": {
+  "split": [
+   {
+    "channel": "Facebook and Instagram ad",
+    "percent": 70,
+    "why": "This is the only channel here that charges for reach, and it finds working-age patients and helping relatives on their phones, one tap from the form."
+   },
+   {
+    "channel": "Email",
+    "percent": 0,
+    "why": "Sending to patients through the practice's existing messaging system should need no media money, though the client must confirm there is no charge per message and that it may contact patients this way."
+   },
+   {
+    "channel": "Poster or print ad",
+    "percent": 30,
+    "why": "A small print run for the waiting room, the front desk and nearby noticeboards or pharmacies reaches relatives of older patients and people who do not use social media, with costs and sites to be confirmed."
+   }
+  ],
+  "notes": "Put the posters up and send the email in week 1, run the Facebook and Instagram ad across all 6 weeks with a little more spend early in each week when the phones are usually busiest (the client should confirm which days those are), and limit the ad to the practice area by location, never by uploading patient details. Measure the number of forms received each week against the weeks before the campaign and, if the phone system can report it, the number of calls arriving around 8am, alongside clicks from the ad and the email."
+ },
+ "check": "FIX BEFORE RUNNING\nNothing must be changed on the evidence given. No ad part is over its character limit: Facebook and Instagram primary text 121 of 125, headline 34 of 40, link description 28 of 30; email subject line 45 of 50, preview text 67 of 90.\n\nCHECK WITH THE CLIENT\n\"a clinician reads it the same working day\" and \"A clinician reads every form the same working day\": the client must confirm this holds for every form, including one sent just before 6.30pm, and on days when staff are short. If there is a cut-off time, the ads must say so.\n\"Skip the 8am queue\" and \"without the 8am phone queue\": acceptable as a description of not having to phone, but it must not be read as a promise of a faster reply or an earlier appointment. The client should be content that it does not.\n\"We reply by text or phone\" and \"We then reply by text or phone, or offer you an appointment if you need one\": confirm this is always what happens. No reply time is promised, and none should be added.\n\"routine requests\": the form or the page it links to should say what is routine, so nobody with an urgent problem uses it by mistake.\n\"Open weekdays, 8am to 6.30pm\": confirm bank holidays and any training closures.\n\"Learn more\": the button must go to the form itself or to a page with the form one click away.\nEmail: confirm the practice has a proper basis for emailing patients about this and that the sender is clearly the practice.\nFacebook and Instagram: confirm the ad is limited by location and that no patient details are given to the platform.\n\nFINE AS IT IS\n\"Phones stay open. Emergency? 999.\", \"Our phone lines stay open for anyone who cannot use the form, and for anything urgent. In an emergency, always call 999.\" and \"Prefer to phone? Our lines stay open. In an emergency, call 999.\": the required reassurance is in all three ads.\nNo prices, offers or closing dates. No comparisons with other practices. No health claims, clinical advice or environmental claims. Nothing aimed at children. Nothing blames patients for phoning, and no appointment times are promised.\n\nThis is a first check, not legal advice."
+}

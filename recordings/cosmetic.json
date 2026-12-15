@@ -1,0 +1,121 @@
+{
+ "account": "BACKGROUND\nHollin & Reed is launching Quiet Hour, an overnight face balm in a 50ml refillable aluminium tin. It is made in small batches in the UK with oat oil, shea butter and squalane, is fragrance-free and dermatologically tested. Refills are posted in a compostable pouch. The tin is £28 and a refill is £19. It is sold online only, across the UK.\n\nOBJECTIVE\nLaunch Quiet Hour and win first orders from the website over four weeks, on a media budget of £3,000.\n\nAUDIENCE\nWomen and men aged 30 to 55 with dry or easily irritated skin. They are tired of twelve-step routines and want one thing to use at bedtime.\n\nSINGLE-MINDED PROPOSITION\nThe one thing you put on before bed.\n\nREASONS TO BELIEVE\nThree named ingredients: oat oil, shea butter, squalane.\nFragrance-free and dermatologically tested.\nOne tin you keep and refill, not a shelf of bottles.\nLaunch offer: a free refill with the first tin.\n\nTONE\nConfident and premium. Short sentences, no hype, no skincare jargon.\n\nMANDATORIES\nSay fragrance-free and refillable. Give the offer and its end date. Send people to the website to order. No anti-ageing claims, no medical claims, no before-and-after promises.\n\nOPEN QUESTIONS\nThe exact end date of the offer, and whether all four weeks of the campaign fall inside it.\nOffer terms: one per customer, new customers only, and whether the refill is sent with the tin or later.\nDelivery charges, and whether they apply to the free refill.\nThe website address and landing page.\nEvidence for dermatologically tested, and for the compostable pouch (home or industrial composting).\nWhether there is an email list with marketing consent, and its size.\nStock available for launch.\nBrand assets: logo, colours, product photography.",
+ "strategy": "AUDIENCE INSIGHT\nThese people have not given up on their skin. They have given up on the routine. Dry or easily irritated skin has taught them to be wary of anything new, and long ingredient lists and scent are the first things they check. At bedtime they want to do one thing and stop thinking about it.\n\nWHAT WE ARE UP AGAINST\nHabit and scepticism more than any single rival. They already own half-used jars, and Quiet Hour is unknown and cannot be tried in a shop. At £28, with no reviews to quote yet, the first order is a leap of faith. The free refill is what makes that leap smaller.\n\nPOSITIONING\nFor people who are done with twelve steps, Quiet Hour is the single overnight balm: short ingredient list, no fragrance, one tin that stays and is refilled. It sells less to do, not more to hope for.\n\nMESSAGE ORDER\n1. One balm at bedtime, in place of a routine.\n2. What it is: overnight face balm with oat oil, shea butter and squalane. Fragrance-free.\n3. The tin is refillable, and refills come by post.\n4. Launch offer: a free refill with the first tin, with the end date.\n5. Order from the website.\n\nWHAT EACH CHANNEL IS FOR\nGoogle search ad: catch people already looking for a fragrance-free night balm or a refillable one, and give them the facts and the offer fast.\nFacebook and Instagram ad: introduce the tin and the idea to people who are not looking yet. This is where the launch is seen.\nEmail: tell the client's own list first, with room for the full story, the prices and the offer. This depends on a consented list existing, which must be confirmed with the client.",
+ "creative": "ROUTE 1: ONE TIN, THEN BED\nBedtime skincare reduced to a single act: open the tin, put it on, lights out. Every ad shows how little there is to do, and lets the short ingredient list and the refillable tin do the persuading.\nLine: One tin. Then bed.\nIt answers the audience's exact complaint, the twelve-step routine, in four words.\n\nROUTE 2: THE QUIET HOUR\nThe product name becomes a time of day: the last, unhurried hour when nothing is asked of you. The balm is the signal that the day is over.\nLine: Make the last hour a quiet one.\nIt suits people who want bedtime to feel calmer, though it says less about the product itself.\n\nROUTE 3: KEEP THE TIN\nThe aluminium tin is the hero, an object you keep on the bedside table and refill by post. The launch offer becomes the story: your first refill is already on us.\nLine: Keep the tin. We will refill it.\nIt suits buyers who dislike waste and clutter, and it makes the offer feel like part of the product.\n\nRECOMMENDED ROUTE\nRoute 1, One Tin, Then Bed. It speaks straight to why this audience would switch, it is short enough to fit a search headline, and it carries fragrance-free, refillable and the free refill without strain.",
+ "copy": {
+  "ads": [
+   {
+    "channel": "Google search ad",
+    "parts": [
+     {
+      "label": "Headline 1",
+      "text": "Quiet Hour Overnight Face Balm",
+      "limit": 30
+     },
+     {
+      "label": "Headline 2",
+      "text": "One Tin. Then Bed.",
+      "limit": 30
+     },
+     {
+      "label": "Headline 3",
+      "text": "Fragrance-Free & Refillable",
+      "limit": 30
+     },
+     {
+      "label": "Headline 4",
+      "text": "Free Refill With First Tin",
+      "limit": 30
+     },
+     {
+      "label": "Headline 5",
+      "text": "50ml Refillable Tin, £28",
+      "limit": 30
+     },
+     {
+      "label": "Description 1",
+      "text": "Oat oil, shea butter and squalane in one fragrance-free overnight balm. Made in the UK.",
+      "limit": 90
+     },
+     {
+      "label": "Description 2",
+      "text": "Launch offer: a free refill with your first tin, until the end of the month. Order online.",
+      "limit": 90
+     }
+    ]
+   },
+   {
+    "channel": "Facebook and Instagram ad",
+    "parts": [
+     {
+      "label": "Primary text",
+      "text": "One tin. Then bed. A fragrance-free overnight balm in a refillable tin. Free refill with your first tin until month end.",
+      "limit": 125
+     },
+     {
+      "label": "Headline",
+      "text": "One tin. Then bed.",
+      "limit": 40
+     },
+     {
+      "label": "Link description",
+      "text": "Fragrance-free. Refillable.",
+      "limit": 30
+     },
+     {
+      "label": "Button label",
+      "text": "Shop now",
+      "limit": null
+     }
+    ]
+   },
+   {
+    "channel": "Email",
+    "parts": [
+     {
+      "label": "Subject line",
+      "text": "One tin. Then bed. Meet Quiet Hour.",
+      "limit": 50
+     },
+     {
+      "label": "Preview text",
+      "text": "A fragrance-free overnight balm in a refillable tin, with a free refill at launch.",
+      "limit": 90
+     },
+     {
+      "label": "Body",
+      "text": "Twelve steps is a lot to ask at the end of the day. Quiet Hour asks for one.\n\nIt is an overnight face balm made with oat oil, shea butter and squalane, for dry or easily irritated skin. Fragrance-free. Dermatologically tested. Made in small batches in the UK.\n\nIt comes in a 50ml aluminium tin that you keep. When it runs out, a refill arrives by post in a compostable pouch, and the tin stays on your bedside table.\n\nThe tin is £28 and a refill is £19. For launch, your first tin comes with a free refill, until the end of the month.\n\nOne tin. Then bed.",
+      "limit": null
+     },
+     {
+      "label": "Button label",
+      "text": "Order your tin",
+      "limit": null
+     }
+    ]
+   }
+  ]
+ },
+ "art": "LOOK AND FEEL\nColours: brushed aluminium silver, warm oat cream, deep midnight blue, with soft off-white for text on dark. Type: a refined serif for the campaign line, a plain humanist sans serif for facts, prices and the offer, set with plenty of space. Photography: still life in low, warm bedside light, soft shadows, real textures of linen and metal, no faces and no skin close-ups, so nothing reads as a before-and-after. The client's own logo and brand colours must be confirmed and take priority.\n\nGOOGLE SEARCH AD\nText only, so no picture or layout is needed.\n\nFACEBOOK AND INSTAGRAM AD\nOne open tin, alone on an otherwise empty bedside table, lit by a single lamp. The emptiness around it is the idea: there is nothing else to do.\nSquare format with the tin just below centre, the line One tin. Then bed. in serif across the top third, and a small band at the foot reading Free refill with your first tin.\nImage prompt: A small round brushed aluminium tin of pale cream face balm, lid resting beside it, on a bare wooden bedside table, warm low lamplight from the left, deep midnight blue wall behind, rumpled oat-coloured linen bedding out of focus at the edge, soft shadows, generous empty space above the tin for text, premium still-life product photography, square format, no text, no logos, no people.\n\nEMAIL\nA wide header shows the tin and its refill pouch side by side on linen, so the reader sees at once what they get in the offer. Below it the email is calm and almost all type, like a note left on the pillow.\nSingle column: header image, campaign line in serif, body copy in short paragraphs, prices and offer in a cream panel, one midnight blue button reading Order your tin.\nImage prompt: A small round brushed aluminium tin with its lid on, next to a plain flat paper refill pouch, both lying on oat-coloured linen, viewed from above, soft warm evening light, gentle shadows, muted palette of silver, cream and midnight blue, wide landscape format with empty space on the right, premium still-life product photography, no text, no logos, no people.",
+ "media": {
+  "split": [
+   {
+    "channel": "Google search ad",
+    "percent": 30,
+    "why": "Searchers for a fragrance-free or refillable night balm are closest to ordering, but a new product name has little search demand yet, so this takes the smaller paid share."
+   },
+   {
+    "channel": "Facebook and Instagram ad",
+    "percent": 65,
+    "why": "A launch has to be seen by people who are not yet looking, and this is the only channel here that can put the tin in front of 30 to 55 year olds across the UK."
+   },
+   {
+    "channel": "Email",
+    "percent": 5,
+    "why": "Sending to the client's own consented list costs little, so a small sum covers the template and sending tool; if no list exists this share moves to Facebook and Instagram."
+   }
+  ],
+  "notes": "Spend a little more in the first week and the last week of the offer than in the middle, and stop or change every ad that mentions the free refill the moment the offer ends, since the end-of-month date may fall before the four weeks are up and must be confirmed with the client. Measure website orders and cost per order by channel, and for email the clicks and orders it brings, not opens alone."
+ },
+ "check": "FIX BEFORE RUNNING\n\"until the end of the month\" (Google Description 2, email body) and \"until month end\" (Facebook and Instagram primary text): replace with the actual closing date once the client confirms it. The month is not stated, and the ads must not run after the offer closes.\n\"Free Refill With First Tin\" (Google Headline 4) and \"with a free refill at launch\" (email preview): fine only if significant conditions are stated or one click away. Add any limit, such as one per customer or new customers only, and any delivery charge on the refill, to the landing page and the email.\n\nCHECK WITH THE CLIENT\n\"Dermatologically tested\" (email): the client must hold the test evidence. It must not be dressed up to suggest the balm will not cause a reaction.\n\"compostable pouch\" (email): an environmental claim. Confirm the evidence and whether it means home or industrial composting, then say which.\n\"Made in the UK\" and \"Made in small batches in the UK\": confirm where it is actually made and filled.\n\"for dry or easily irritated skin\" (email): acceptable as a skin type. Do not let it become a claim to treat or calm irritation.\n\"£28\", \"£19\" and \"50ml Refillable Tin, £28\": confirm prices include VAT, and state delivery charges before checkout.\n\"Fragrance-Free\" and \"Refillable\": confirm both are literally true of the product as sold.\nEmail: confirm the list has marketing consent, and add the sender's identity and an unsubscribe link.\n\nFINE AS IT IS\n\"One tin. Then bed.\" and \"Twelve steps is a lot to ask at the end of the day\": no claim that needs proof and no named competitor.\n\"Oat oil, shea butter and squalane\": a statement of ingredients, as supplied by the client.\nNo anti-ageing, medical or before-and-after claims. Nothing aimed at children.\nCharacter limits: every limited part is within its limit, counted by script.\n\nThis is a first check, not legal advice."
+}
